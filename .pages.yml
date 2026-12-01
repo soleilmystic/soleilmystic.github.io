@@ -115,7 +115,9 @@ content:
         type: object
         fields:
           - { name: titulo, label: Título, type: string }
-          - { name: texto, label: Texto, type: text }
+          - { name: texto, label: Texto, type: text, description: "Escreva {idade} onde quiser mostrar a sua idade." }
+          - { name: nascimento, label: Data de nascimento, type: date, description: "Faz a idade mudar sozinha no aniversário. Atenção: a data fica visível para quem olhar o código do site." }
+          - { name: idade, label: Idade (usada se a data estiver vazia), type: number }
           - { name: foto, label: Foto, type: image }
       - name: contato
         label: WhatsApp e redes sociais

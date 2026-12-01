@@ -1,0 +1,15 @@
+{
+  "nome": "Gorjeta (teste)",
+  "ativo": true,
+  "categoria": "metodos",
+  "tambem_em": [],
+  "preco": 1,
+  "preco_antigo": "",
+  "foto": "",
+  "resumo": "Item temporário para testar o pagamento do site.",
+  "descricao": "Item temporário, usado para testar o pagamento e a agenda do site.",
+  "prazo": "",
+  "aviso": "",
+  "link_pagamento": "",
+  "ordem": 9999
+}

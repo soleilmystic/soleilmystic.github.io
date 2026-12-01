@@ -3,10 +3,12 @@
   "subtitulo": "Cartomancia, tarot e feitiços",
   "banner": "/uploads/banner.jpg",
   "boas_vindas": "Seja muito bem-vinda(o) ao Soleil Mystic! Eu sou a Lore e será um prazer te atender.",
-  "horario": "Agenda aberta das 10h às 23h",
+  "horario": "Agenda aberta das 10h às 20h",
   "sobre": {
     "titulo": "Sobre mim",
-    "texto": "Eu sou a Lore! Tarot, baralho cigano, feitiços e adoçamentos. Estou aqui para ser além de uma taróloga: uma amiga que vai te ajudar a encontrar a sua melhor versão.\n\nDesde os 14 anos faço terapia de vidas passadas e regressões, com mais de doze anos de estudos. Além de cartomante, trabalho há mais de 5 anos em consultorias de RH.",
+    "texto": "Olá! Meu nome é Lorena, mas pode me chamar de Lore. Tenho {idade} anos e estudo tarot e outras práticas oraculares desde 2016, mas somente iniciei meus atendimentos ao público a partir de 2022.\n\nNesse meio tempo, também foram mais de quatro anos de estudos em terreiro de candomblé, honrando a ancestralidade e nossos orixás, mas me encontrei de fato no culto helênico, como devota da deusa Afrodite, que permaneço até hoje após mais de uma década.\n\nDurante toda essa jornada, foquei em estudos de métodos de canalizações e regressões de vidas passadas, pois sou médium de retrocognição, o que significa que eu consigo ter visões do que aconteceu no passado, incluindo em outras vidas. Tudo isso me permite realizar atendimentos voltados ao entendimento de vidas passadas e também almas gêmeas, auxiliando na compreensão de vínculos, karmas e dharmas.\n\nMinha mesa é aberta e livre para todas as religiões, entidades, crenças e identidades, aqui é um espaço de acolhimento para que você encontre sua melhor versão através das consultas, seja com o Tarot de Waite, Baralho Cigano ou Baralho de Pombo-Gira, que são os oráculos que utilizo.",
+    "nascimento": "1999-08-11",
+    "idade": 27,
     "foto": "/uploads/perfil.jpg"
   },
   "como_funciona": [
@@ -42,11 +44,16 @@
     "mensagem": "Olá, Lore! Vim pelo site e gostaria de saber mais sobre os atendimentos.",
     "instagram": "",
     "tiktok": "https://www.tiktok.com/@soleil.mystic",
-    "outras_redes": [],
+    "outras_redes": [
+      {
+        "nome": "X (Twitter)",
+        "link": "https://x.com/soleil_mystic"
+      }
+    ],
     "email": "loretarotsoleil@gmail.com"
   },
   "pagamento": {
-    "infinitetag": "",
+    "infinitetag": "loresoleilmystic",
     "em_breve": true
   },
   "formulario": {
@@ -67,7 +74,7 @@
   },
   "privacidade": "Os dados informados no formulário (como nome, data de nascimento, telefone, perguntas e informações sobre pessoas envolvidas) são usados somente para realizar o seu atendimento e falar com você.\n\nEles não são vendidos nem compartilhados para publicidade. O pagamento é processado pela InfinitePay: os dados do seu cartão não passam por este site.\n\nVocê pode pedir a correção ou a exclusão dos seus dados a qualquer momento pelo WhatsApp.",
   "agenda": {
-    "link": "",
+    "link": "https://script.google.com/macros/s/AKfycbypt6AUfvKkZjpYlakrWGC_rsPGEyNcD0bIyC-8tjH_IoxQIBPESqbDA948Y81vT0SIOw/exec",
     "passo_titulo": "Escolha seu dia",
     "passo_texto": "Depois de pagar, preencha seus dados e escolha um dia com vaga.",
     "resposta_quando": "Depois do pagamento, você escolhe no próprio site um dos dias com vaga. Seu atendimento chega em até 24 horas dentro do dia escolhido. Alguns métodos têm prazo próprio, informado na página do serviço, e nas vídeo chamadas o horário é combinado pelo WhatsApp.",

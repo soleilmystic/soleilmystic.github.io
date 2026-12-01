@@ -103,6 +103,15 @@ if (agenda) {
   if (texto(extra)) site.privacidade = `${texto(site.privacidade)}\n\n${texto(extra)}`;
 }
 
+// "{idade}" no texto do Sobre vira a idade, calculada pela data de nascimento.
+const idadeEm = (nascimento, hoje) => Number(hoje.slice(0, 4)) - Number(nascimento.slice(0, 4)) - (hoje.slice(5) < nascimento.slice(5) ? 1 : 0);
+const comIdade = html => {
+  const nascimento = texto(site.sobre?.nascimento);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(nascimento)) return html.replaceAll('{idade}', esc(site.sobre?.idade || ''));
+  const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+  return html.replaceAll('{idade}', `<span data-nascimento="${nascimento}">${idadeEm(nascimento, hoje)}</span>`);
+};
+
 // ---------- componentes ----------
 const redes = () => {
   const lista = [
@@ -264,7 +273,7 @@ ${(site.como_funciona || []).length ? `<section class="secao destaque">
     <div class="sobre-arte${midia(sobre.foto) ? '' : ' sem-foto'}"><img src="${esc(midia(sobre.foto) || url('/assets/img/cupido.png'))}" alt="" loading="lazy"></div>
     <div>
       <h2>${esc(sobre.titulo)}</h2>
-      ${paragrafos(sobre.texto)}
+      ${comIdade(paragrafos(sobre.texto))}
       ${zapGeral ? `<a class="botao contorno" href="${esc(zapGeral)}" target="_blank" rel="noopener">Fale comigo</a>` : ''}
     </div>
   </div>

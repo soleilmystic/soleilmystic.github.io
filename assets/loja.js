@@ -2,6 +2,14 @@
 (() => {
   const config = JSON.parse(document.getElementById('config').textContent);
 
+  // ----- idade no "Sobre mim": muda sozinha no dia do aniversário -----
+  document.querySelectorAll('[data-nascimento]').forEach(campo => {
+    const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+    const nascimento = campo.dataset.nascimento;
+    const antes = hoje.slice(5) < nascimento.slice(5); // ainda não fez aniversário este ano
+    campo.textContent = Number(hoje.slice(0, 4)) - Number(nascimento.slice(0, 4)) - (antes ? 1 : 0);
+  });
+
   // ----- abas -----
   const abas = document.querySelector('.abas');
   if (abas) {
