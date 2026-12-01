@@ -59,6 +59,13 @@ const zapGeral = zap(contato.mensagem);
 
 const infinitetag = texto(site.pagamento?.infinitetag).replace(/^\$/, '');
 
+// Endereço do aplicativo da planilha. AGENDA_URL serve só para testar no computador.
+const agendaBruta = texto(process.env.AGENDA_URL || site.agenda?.link);
+const agenda = /^(https:\/\/|http:\/\/localhost[:/])/.test(agendaBruta) ? agendaBruta : '';
+
+// Só para testar no computador: botões de compra que não cobram nada.
+const simular = process.env.SIMULAR_COMPRA === '1';
+
 const pastaServicos = path.join(root, 'content', 'servicos');
 const usados = new Set();
 const servicos = readdirSync(pastaServicos)
@@ -87,6 +94,15 @@ const categorias = CATEGORIAS
   .map(c => ({ ...c, itens: servicos.filter(s => s.categoria === c.id || s.tambem_em.includes(c.id)) }))
   .filter(c => c.itens.length);
 
+// Com a agenda ligada, alguns textos mudam (a pessoa entra na fila pelo próprio site).
+if (agenda) {
+  const passos = site.como_funciona || [];
+  const { passo_titulo: titulo, passo_texto: textoPasso, resposta_quando: quando, privacidade: extra } = site.agenda || {};
+  if (passos.length && texto(titulo)) passos[passos.length - 1] = { titulo, texto: textoPasso };
+  if (texto(quando)) (site.duvidas || []).filter(d => /quando/i.test(d.pergunta)).forEach(d => { d.resposta = quando; });
+  if (texto(extra)) site.privacidade = `${texto(site.privacidade)}\n\n${texto(extra)}`;
+}
+
 // ---------- componentes ----------
 const redes = () => {
   const lista = [
@@ -112,9 +128,15 @@ const preco = (s, classe = '') => `<p class="preco ${classe}">${s.preco
 
 const botaoComprar = (s, classe = 'botao') => {
   const dados = `data-comprar data-slug="${s.slug}" data-nome="${esc(s.nome)}" data-grupo="${s.categoria}" data-centavos="${s.preco ? Math.round(s.preco * 100) : ''}"`;
+  if (simular) return `<button class="${classe}" type="button" ${dados}>Comprar (teste)</button>`;
   const manual = linkSeguro(s.link_pagamento);
   if (manual) return `<a class="${classe}" href="${esc(manual)}" ${dados}>Comprar</a>`;
   if (infinitetag && s.preco && s.preco >= 1) return `<button class="${classe}" type="button" ${dados}>Comprar</button>`;
+  // Botão já visível, com o pagamento ainda desligado: avisa e oferece o WhatsApp.
+  if (site.pagamento?.em_breve && s.preco) {
+    const quero = zap(`Olá, Lore! Quero comprar: ${s.nome} (${moeda(s.preco)}).`);
+    return `<button class="${classe}" type="button" data-em-breve="${esc(quero)}">Comprar</button>`;
+  }
   const msg = `Olá, Lore! Quero agendar: ${s.nome}${s.preco ? ` (${moeda(s.preco)})` : ''}.`;
   return zap(msg)
     ? `<a class="${classe}" href="${esc(zap(msg))}" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>`
@@ -169,8 +191,9 @@ ${corpo}
     <p><a href="${url('/privacidade/')}">Privacidade</a></p>
   </div>
 </footer>
-<script id="config" type="application/json">${json({ base, infinitetag })}</script>
+<script id="config" type="application/json">${json({ base, infinitetag, agenda, simular })}</script>
 <script src="${url('/assets/loja.js')}" defer></script>
+${agenda ? `<script src="${url('/assets/agenda.js')}" defer></script>` : ''}
 ${script}
 </body>
 </html>
@@ -269,6 +292,7 @@ for (const s of servicos) {
       ${texto(s.prazo) ? `<p class="prazo">${esc(s.prazo)}</p>` : ''}
       ${paragrafos(s.descricao) || paragrafos(s.resumo) || '<p>Quer saber mais sobre esta leitura? Me chame no WhatsApp.</p>'}
       ${texto(s.aviso) ? `<p class="aviso">${esc(s.aviso)}</p>` : ''}
+      ${agenda ? `<p class="prazo" data-proximo-dia="${s.slug}" hidden></p>` : ''}
       <div class="acoes">
         ${botaoComprar(s)}
         ${duvida ? `<a class="botao contorno" href="${esc(duvida)}" target="_blank" rel="noopener">Tirar dúvida</a>` : ''}
@@ -279,6 +303,31 @@ for (const s of servicos) {
 </article>`,
   }));
 }
+
+// ---------- agenda ----------
+const formularioAgenda = () => `<form id="agendar" class="agenda">
+  <p id="agenda-teste" class="aviso" hidden>Agenda em modo de teste. Não preencha com dados reais.</p>
+  <label>Serviço
+    <select name="servico" required>
+      <option value="">Escolha…</option>
+      ${servicos.map(s => `<option value="${s.slug}" data-grupo="${s.categoria}" data-prazo="${esc(texto(s.prazo))}">${esc(s.nome)}</option>`).join('')}
+    </select></label>
+  <fieldset><legend>Escolha o dia</legend><div id="dias" class="dias"></div></fieldset>
+  <h2>Seus dados</h2>
+  <label>Nome completo (ou nome social)<input name="nome" autocomplete="name" maxlength="200" required></label>
+  <label>Data de nascimento<input name="nascimento" type="date" min="1900-01-01" required></label>
+  <label>Telefone com DDD<input name="telefone" type="tel" autocomplete="tel" minlength="10" maxlength="30" required></label>
+  <label>Como prefere receber?
+    <select name="formato"><option>Foto das cartas + áudio</option><option>Foto das cartas + texto digitado</option></select></label>
+  <label>Envolvidos: nomes e datas de nascimento (se houver)<textarea name="envolvidos" rows="2" maxlength="2000"></textarea></label>
+  <label>Suas perguntas<textarea name="perguntas" rows="4" maxlength="3000"></textarea></label>
+  <label>Contexto (se quiser)<textarea name="contexto" rows="3" maxlength="3000"></textarea></label>
+  <label>Sua sexualidade e se já teve relacionamentos<textarea name="sexualidade" rows="3" maxlength="1000"></textarea></label>
+  <label class="marcar"><input name="consentimento" type="checkbox" required><span>Autorizo o uso destes dados para realizar meu atendimento, conforme a <a href="${url('/privacidade/')}" target="_blank">política de privacidade</a>.</span></label>
+  <p id="agenda-aviso" role="status" hidden></p>
+  <button class="botao" type="submit" disabled>Reservar meu dia</button>
+</form>
+<div id="agenda-confirmada" class="situacao" role="status" hidden><strong></strong><p></p></div>`;
 
 const pr = site.pagamento_recebido || {};
 const formulario = linkSeguro(site.formulario?.link);
@@ -293,7 +342,12 @@ grava('pagamento-recebido/index.html', pagina({
     <h1>${esc(pr.titulo)}</h1>
     <p id="situacao" class="situacao" role="status" hidden></p>
     <p id="pedido" class="nota" hidden></p>
-    ${paragrafos(pr.texto)}
+    ${agenda ? `<p id="agenda-intro">Agora escolha o dia do seu atendimento e preencha seus dados. A vaga é reservada quando você enviar.</p>
+    ${formularioAgenda()}
+    <div class="ajuda">
+      <p>Precisa de ajuda?</p>
+      ${digitos ? `<a id="whatsapp" class="botao contorno" href="${esc(zap('Olá, Lore! Fiz um pagamento pelo site.'))}" target="_blank" rel="noopener">Falar no WhatsApp</a>` : ''}
+    </div>` : `${paragrafos(pr.texto)}
     <ol class="passos coluna">
       <li><h2>Seus dados</h2><p>${esc(pr.passo_formulario)}</p>
         ${formulario ? `<a id="formulario" class="botao" href="${esc(formulario)}" target="_blank" rel="noopener">Preencher formulário</a>` : '<p class="nota">Envie suas respostas junto com a mensagem do botão abaixo.</p>'}
@@ -301,12 +355,18 @@ grava('pagamento-recebido/index.html', pagina({
       <li><h2>WhatsApp</h2><p>${esc(pr.passo_whatsapp)}</p>
         ${digitos ? `<a id="whatsapp" class="botao" href="${esc(zap('Olá, Lore! Fiz um pagamento pelo site.'))}" target="_blank" rel="noopener">Chamar no WhatsApp</a>` : ''}
       </li>
-    </ol>
+    </ol>`}
   </div>
 </section>`,
-  script: `<script id="retorno" type="application/json">${json({ whatsapp: digitos, perguntas: formulario ? [] : perguntas })}</script>
+  script: `<script id="retorno" type="application/json">${json({ whatsapp: digitos, perguntas: formulario || agenda ? [] : perguntas })}</script>
 <script src="${url('/assets/retorno.js')}" defer></script>`,
 }));
+
+// Lido pela planilha para conferir se o valor pago bate com o preço.
+grava('precos.json', JSON.stringify(servicos.map(s => ({
+  slug: s.slug, nome: s.nome, grupo: s.categoria,
+  centavos: s.preco ? Math.round(s.preco * 100) : null, prazo: texto(s.prazo),
+}))));
 
 grava('privacidade/index.html', pagina({
   caminho: '/privacidade/',

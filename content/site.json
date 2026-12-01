@@ -46,7 +46,8 @@
     "email": "loretarotsoleil@gmail.com"
   },
   "pagamento": {
-    "infinitetag": ""
+    "infinitetag": "",
+    "em_breve": true
   },
   "formulario": {
     "link": "",
@@ -64,5 +65,12 @@
     "passo_formulario": "Preencha o formulário com os dados da sua consulta.",
     "passo_whatsapp": "Depois, me avise no WhatsApp para entrar na fila."
   },
-  "privacidade": "Os dados informados no formulário (como nome, data de nascimento, telefone, perguntas e informações sobre pessoas envolvidas) são usados somente para realizar o seu atendimento e falar com você.\n\nEles não são vendidos nem compartilhados para publicidade. O pagamento é processado pela InfinitePay: os dados do seu cartão não passam por este site.\n\nVocê pode pedir a correção ou a exclusão dos seus dados a qualquer momento pelo WhatsApp."
+  "privacidade": "Os dados informados no formulário (como nome, data de nascimento, telefone, perguntas e informações sobre pessoas envolvidas) são usados somente para realizar o seu atendimento e falar com você.\n\nEles não são vendidos nem compartilhados para publicidade. O pagamento é processado pela InfinitePay: os dados do seu cartão não passam por este site.\n\nVocê pode pedir a correção ou a exclusão dos seus dados a qualquer momento pelo WhatsApp.",
+  "agenda": {
+    "link": "",
+    "passo_titulo": "Escolha seu dia",
+    "passo_texto": "Depois de pagar, preencha seus dados e escolha um dia com vaga.",
+    "resposta_quando": "Depois do pagamento, você escolhe no próprio site um dos dias com vaga. Seu atendimento chega em até 24 horas dentro do dia escolhido. Alguns métodos têm prazo próprio, informado na página do serviço, e nas vídeo chamadas o horário é combinado pelo WhatsApp.",
+    "privacidade": "Os dados do agendamento ficam guardados em uma planilha privada do Google, usada para organizar a fila de atendimento."
+  }
 }

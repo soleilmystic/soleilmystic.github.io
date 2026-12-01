@@ -48,6 +48,19 @@
     }
   };
   preparar();
+  // Guarda o caminho de volta enquanto o dia não for escolhido.
+  if (config.agenda && nsu && q.get('transaction_nsu')) {
+    try {
+      if (localStorage.getItem('soleil-agendado') !== nsu) {
+        localStorage.setItem('soleil-pendente', JSON.stringify({ busca: location.search, quando: Date.now() }));
+      }
+    } catch { /* sem armazenamento */ }
+  }
+  const proximoPasso = config.agenda ? '. Escolha seu dia abaixo.' : '';
+  if (config.simular && q.has('simulado')) {
+    mostrar('situacao', `Compra simulada, nada foi cobrado${proximoPasso}`);
+    return;
+  }
 
   const transacao = q.get('transaction_nsu');
   const slug = q.get('slug');
@@ -62,7 +75,7 @@
     .then(dados => {
       if (dados.paid === true) {
         const valor = Number(dados.amount) ? reais(Number(dados.amount)) : '';
-        mostrar('situacao', `✓ Pagamento confirmado${valor ? `: ${valor}` : ''}`);
+        mostrar('situacao', `✓ Pagamento confirmado${valor ? `: ${valor}` : ''}${proximoPasso}`);
         preparar(valor);
       } else {
         mostrar('situacao', 'A confirmação ainda não chegou. Envie o comprovante pelo WhatsApp.');

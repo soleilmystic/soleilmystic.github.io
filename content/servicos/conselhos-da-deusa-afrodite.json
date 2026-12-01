@@ -1,7 +1,7 @@
 {
   "nome": "Conselhos da Deusa Afrodite",
   "ativo": true,
-  "categoria": "metodos",
+  "categoria": "amor",
   "tambem_em": [],
   "preco": 35,
   "preco_antigo": "",
@@ -11,5 +11,5 @@
   "prazo": "",
   "aviso": "",
   "link_pagamento": "",
-  "ordem": 30
+  "ordem": 150
 }

@@ -28,6 +28,29 @@
     }
   }
 
+  // ----- pagamento sem dia escolhido -----
+  if (config.agenda && !document.getElementById('agendar')) {
+    let pendente = null;
+    try { pendente = JSON.parse(localStorage.getItem('soleil-pendente')); } catch { /* sem armazenamento */ }
+    if (pendente && pendente.busca?.startsWith('?') && Date.now() - pendente.quando < 60 * 864e5) {
+      const faixa = document.createElement('div');
+      faixa.className = 'lembrete';
+      faixa.setAttribute('role', 'status');
+      const texto = document.createElement('span');
+      texto.textContent = 'Você ainda não escolheu o dia do seu atendimento.';
+      const link = document.createElement('a');
+      link.href = `${config.base}/pagamento-recebido/${pendente.busca}`;
+      link.textContent = 'Escolher agora';
+      const fechar = document.createElement('button');
+      fechar.type = 'button';
+      fechar.textContent = '×';
+      fechar.setAttribute('aria-label', 'Dispensar lembrete');
+      fechar.addEventListener('click', () => { localStorage.removeItem('soleil-pendente'); faixa.remove(); });
+      faixa.append(texto, link, fechar);
+      document.querySelector('main').before(faixa);
+    }
+  }
+
   // ----- compra -----
   const lembrar = pedido => {
     try { localStorage.setItem('soleil-pedido', JSON.stringify(pedido)); } catch { /* sem armazenamento */ }
@@ -42,6 +65,19 @@
     botao.after(p);
   };
 
+  document.addEventListener('click', evento => {
+    const botao = evento.target.closest('[data-em-breve]');
+    if (!botao) return;
+    avisar(botao, 'O pagamento pelo site estará disponível em breve. ');
+    if (!botao.dataset.emBreve) return;
+    const link = document.createElement('a');
+    link.href = botao.dataset.emBreve;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Comprar pelo WhatsApp';
+    botao.parentElement.querySelector('.erro').append(link);
+  });
+
   document.addEventListener('click', async evento => {
     const botao = evento.target.closest('[data-comprar]');
     if (!botao) return;
@@ -54,6 +90,21 @@
       quando: Date.now(),
     };
     lembrar(pedido);
+    // Compra simulada: existe só na prévia do computador.
+    if (config.simular && ['localhost', '127.0.0.1'].includes(location.hostname)) {
+      const volta = new URLSearchParams({ order_nsu: pedido.nsu, transaction_nsu: `sim-${pedido.nsu}`, slug: 'simulado', simulado: '1' });
+      if (config.agenda) {
+        // Imita o aviso que a InfinitePay manda para a planilha.
+        botao.disabled = true;
+        await fetch(config.agenda, {
+          method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ order_nsu: pedido.nsu, transaction_nsu: `sim-${pedido.nsu}`, invoice_slug: 'simulado', amount: pedido.centavos }),
+          signal: AbortSignal.timeout(20000),
+        }).catch(erro => console.error('Aviso simulado:', erro));
+      }
+      location.href = `${config.base}/pagamento-recebido/?${volta}`;
+      return;
+    }
     if (botao.tagName === 'A') return; // link de pagamento colado à mão
 
     const rotulo = botao.textContent;
@@ -68,6 +119,8 @@
           order_nsu: pedido.nsu,
           redirect_url: new URL(`${config.base}/pagamento-recebido/`, location.origin).href,
           items: [{ quantity: 1, price: pedido.centavos, description: nome }],
+          // Avisa a planilha do pagamento, mesmo que a pessoa não volte ao site.
+          ...(config.agenda ? { webhook_url: config.agenda } : {}),
         }),
         signal: AbortSignal.timeout(15000),
       });

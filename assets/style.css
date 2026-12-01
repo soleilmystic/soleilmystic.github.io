@@ -118,6 +118,28 @@ details p { margin: 10px 0 0; }
 
 /* Papoulas com um véu vinho: mais fechado onde há texto, mais aberto nas flores. */
 .rodape { background: linear-gradient(rgb(70 10 18 / .9), rgb(70 10 18 / .78) 60%, rgb(70 10 18 / .35)), url("img/papoulas.jpg") center 62% / cover no-repeat, var(--vinho); color: #fff3dc; text-align: center; padding: 48px 0 130px; text-shadow: 0 1px 4px rgb(30 0 5 / .85); }
+.agenda { text-align: left; margin-top: 16px; }
+.agenda h2 { font-size: 1.35rem; margin-top: 24px; }
+/* Nome do serviço comprado, bem visível. */
+#pedido { font: 700 clamp(1.8rem, 7vw, 2.6rem)/1.2 var(--serif); color: var(--vinho); opacity: 1; border-block: 2px solid var(--ouro); padding: 16px 8px; margin: 18px 0; overflow-wrap: anywhere; }
+.ajuda { margin-top: 32px; }
+.lembrete { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 16px; background: var(--vinho); color: #fff3dc; padding: 12px 16px; text-align: center; }
+.lembrete a { color: #fff3dc; font-weight: 600; }
+.lembrete button { background: none; border: 0; color: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 0 6px; }
+.agenda label { display: block; margin-bottom: 14px; font-weight: 600; }
+.agenda input:not([type=radio], [type=checkbox]), .agenda select, .agenda textarea { display: block; width: 100%; margin-top: 4px; padding: .55em .7em; font: 400 1rem var(--texto); color: var(--tinta); background: #fff; border: 1px solid #d9bd85; border-radius: 8px; }
+.agenda fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+.agenda legend { font-weight: 600; margin-bottom: 8px; }
+.dias { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.agenda .dias label { margin: 0; position: relative; font-weight: 400; }
+.dias input { position: absolute; opacity: 0; }
+.dias span { display: block; text-align: center; padding: .6em .4em; border: 1px solid var(--ouro); border-radius: 10px; cursor: pointer; }
+.dias input:checked + span { background: var(--vermelho); border-color: var(--vermelho); color: #fff8ec; }
+.dias input:focus-visible + span { outline: 3px solid var(--ouro); outline-offset: 2px; }
+.agenda .marcar { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 1rem; }
+.marcar input { margin-top: .35em; }
+.agenda > .botao { display: block; width: 100%; margin-top: 12px; }
+
 .rodape a { color: #f8ead0; }
 .rodape p { margin-bottom: .6em; }
 .rodape-marca { font: 700 1.5rem var(--serif); }

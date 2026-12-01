@@ -1,0 +1,166 @@
+// Agenda por dia: mostra o próximo dia com vaga e envia o formulário.
+(() => {
+  const { base, agenda } = JSON.parse(document.getElementById('config').textContent);
+  if (!agenda) return;
+
+  const consultar = async servico => {
+    const endereco = new URL(agenda);
+    if (servico) endereco.searchParams.set('servico', servico);
+    const resposta = await fetch(endereco, { signal: AbortSignal.timeout(30000) });
+    const dados = await resposta.json();
+    if (!dados.ok) throw new Error(dados.erro);
+    return dados;
+  };
+
+  // ----- página do serviço -----
+  const proximo = document.querySelector('[data-proximo-dia]');
+  if (proximo) {
+    consultar(proximo.dataset.proximoDia).then(({ dias }) => {
+      if (!dias.length) return;
+      proximo.textContent = `Próximo dia com vaga: ${dias[0].rotulo}`;
+      proximo.hidden = false;
+    }).catch(erro => console.error('Agenda:', erro));
+  }
+
+  // ----- formulário -----
+  const form = document.getElementById('agendar');
+  if (!form) return;
+  const q = new URLSearchParams(location.search);
+  const aviso = document.getElementById('agenda-aviso');
+  const caixaDias = document.getElementById('dias');
+  const enviar = form.querySelector('[type=submit]');
+  const seletor = form.elements.servico;
+
+  let salvo = null;
+  try { salvo = JSON.parse(localStorage.getItem('soleil-pedido')); } catch { /* sem armazenamento */ }
+  const nsu = q.get('order_nsu') || '';
+  const mesmo = salvo && (nsu ? salvo.nsu === nsu : Date.now() - salvo.quando < 6 * 3600e3);
+  const codigoInicial = (mesmo && salvo.slug) || nsu.split('__')[0] || '';
+  // Quem veio de uma compra não escolhe o serviço de novo. A lista só aparece se ele for desconhecido.
+  if (codigoInicial && [...seletor.options].some(o => o.value === codigoInicial)) {
+    seletor.value = codigoInicial;
+    seletor.closest('label').hidden = true;
+    const resumo = document.getElementById('pedido');
+    resumo.textContent = `Serviço: ${seletor.selectedOptions[0].textContent}`;
+    resumo.hidden = false;
+  }
+
+  const avisar = (mensagem, erro = true) => {
+    aviso.textContent = mensagem;
+    aviso.className = erro ? 'erro' : 'nota';
+    aviso.hidden = !mensagem;
+  };
+
+  const ajustarCampos = () => {
+    const opcao = seletor.selectedOptions[0];
+    const grupo = opcao?.dataset.grupo || '';
+    const mostrar = (nome, sim, obrigatorio) => {
+      const campo = form.elements[nome];
+      campo.closest('label').hidden = !sim;
+      campo.disabled = !sim;
+      campo.required = Boolean(sim && obrigatorio);
+    };
+    mostrar('perguntas', grupo === 'perguntas' || grupo === 'video', grupo === 'perguntas');
+    mostrar('sexualidade', seletor.value === 'canalizacao-de-almas-gemeas', true);
+    mostrar('formato', grupo !== 'video', false);
+  };
+
+  let pedidoDeDias = 0;
+  const carregarDias = async () => {
+    const vez = ++pedidoDeDias;
+    caixaDias.replaceChildren();
+    enviar.disabled = true;
+    if (!seletor.value) { avisar('Escolha o serviço para ver os dias com vaga.', false); return; }
+    avisar('Buscando dias com vaga…', false);
+    try {
+      const { dias, teste } = await consultar(seletor.value);
+      if (vez !== pedidoDeDias) return; // a pessoa trocou de serviço nesse meio tempo
+      document.getElementById('agenda-teste').hidden = !teste;
+      for (const dia of dias) {
+        const rotulo = document.createElement('label');
+        const opcao = document.createElement('input');
+        Object.assign(opcao, { type: 'radio', name: 'dia', value: dia.data, required: true });
+        const texto = document.createElement('span');
+        texto.textContent = dia.rotulo;
+        rotulo.append(opcao, texto);
+        caixaDias.append(rotulo);
+      }
+      enviar.disabled = !dias.length;
+      avisar(dias.length ? '' : 'Não há dias com vaga no momento. Chame no WhatsApp.', !dias.length);
+    } catch (erro) {
+      console.error('Agenda:', erro);
+      if (vez === pedidoDeDias) avisar('Não consegui buscar os dias agora. Recarregue a página ou chame no WhatsApp.');
+    }
+  };
+
+  const mostrarConfirmacao = r => {
+    form.hidden = true;
+    try {
+      localStorage.removeItem('soleil-pendente');
+      if (nsu) localStorage.setItem('soleil-agendado', nsu);
+    } catch { /* sem armazenamento */ }
+    document.getElementById('agenda-intro').hidden = true;
+    const situacao = document.getElementById('situacao');
+    situacao.textContent = situacao.textContent.replace('. Escolha seu dia abaixo.', '');
+    const caixa = document.getElementById('agenda-confirmada');
+    caixa.querySelector('strong').textContent = `Dia do seu atendimento: ${r.rotulo}`;
+    // Vídeo chamada precisa de horário; alguns serviços têm prazo próprio.
+    const { grupo = '', prazo = '' } = seletor.selectedOptions[0]?.dataset || {};
+    const video = grupo === 'video';
+    const detalhe = video ? 'O horário da vídeo chamada é combinado pelo WhatsApp.' : prazo || r.mensagem;
+    caixa.querySelector('p').textContent = `${r.servico}. ${detalhe}`;
+    caixa.hidden = false;
+    const zap = document.getElementById('whatsapp');
+    if (zap) {
+      const url = new URL(zap.href);
+      const mensagem = `Olá, Lore! Agendei pelo site.\nServiço: ${r.servico}\nDia: ${r.rotulo}${nsu ? `\nPedido: ${nsu}` : ''}`;
+      zap.href = `${url.origin}${url.pathname}?text=${encodeURIComponent(video ? `${mensagem}\nQuero combinar o horário.` : mensagem)}`;
+      if (video) {
+        zap.textContent = 'Combinar horário no WhatsApp';
+        zap.classList.remove('contorno');
+        zap.previousElementSibling.textContent = 'Falta combinar o horário:';
+      }
+    }
+    caixa.scrollIntoView({ block: 'center' });
+  };
+
+  form.addEventListener('submit', async evento => {
+    evento.preventDefault();
+    const campos = Object.fromEntries(new FormData(form));
+    const opcao = seletor.selectedOptions[0];
+    enviar.disabled = true;
+    enviar.textContent = 'Reservando…';
+    avisar('');
+    try {
+      const resposta = await fetch(agenda, {
+        method: 'POST',
+        // text/plain evita a verificação prévia do navegador, que o Google não responde.
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          ...campos,
+          consentimento: campos.consentimento === 'on',
+          servicoNome: opcao.textContent,
+          grupo: opcao.dataset.grupo,
+          pedido: nsu,
+          transacao: q.get('transaction_nsu') || '',
+          fatura: q.get('slug') || '',
+          comprovante: q.get('receipt_url') || '',
+        }),
+        signal: AbortSignal.timeout(45000),
+      });
+      const r = await resposta.json();
+      if (r.ok) { mostrarConfirmacao(r); return; }
+      if (r.codigo === 'dia') await carregarDias();
+      avisar(r.erro);
+    } catch (erro) {
+      console.error('Agenda:', erro);
+      avisar('Não consegui confirmar a reserva. Tente de novo: o mesmo pagamento não é agendado duas vezes. Ou chame no WhatsApp.');
+    }
+    enviar.textContent = 'Reservar meu dia';
+    enviar.disabled = !caixaDias.childElementCount;
+  });
+
+  seletor.addEventListener('change', () => { ajustarCampos(); carregarDias(); });
+  ajustarCampos();
+  carregarDias();
+})();

@@ -159,6 +159,10 @@ content:
         label: Pagamento
         type: object
         fields:
+          - name: em_breve
+            label: Mostrar botão "Comprar" enquanto o pagamento não está ligado
+            type: boolean
+            description: Ao tocar, a pessoa vê "em breve" e um link para o WhatsApp. Não tem efeito depois que a InfiniteTag é preenchida.
           - name: infinitetag
             label: InfiniteTag (sem o $)
             type: string
@@ -172,6 +176,18 @@ content:
             label: Perguntas enviadas pelo WhatsApp (usadas se não houver formulário)
             type: string
             list: true
+      - name: agenda
+        label: Agenda por dia
+        type: object
+        fields:
+          - name: link
+            label: Endereço do aplicativo da planilha
+            type: string
+            description: Termina em /exec. Deixe vazio para desligar a agenda no site. Quando preenchido, substitui o formulário.
+          - { name: passo_titulo, label: "Como funciona: título do último passo (com agenda)", type: string }
+          - { name: passo_texto, label: "Como funciona: texto do último passo (com agenda)", type: string }
+          - { name: resposta_quando, label: "Dúvida \"Quando serei atendida\": resposta (com agenda)", type: text }
+          - { name: privacidade, label: "Complemento da privacidade (com agenda)", type: text }
       - { name: privacidade, label: Política de privacidade, type: text }
 
 settings:
