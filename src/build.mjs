@@ -228,7 +228,9 @@ grava('index.html', pagina({
   corpo: `<section class="abertura">
   <div class="miolo">
     <h1 class="${texto(site.banner) ? 'so-celular' : ''}"><img src="${url('/assets/img/sol.png')}" alt="" width="150" height="150">${esc(site.nome)}</h1>
+  </div>
     ${texto(site.banner) ? `<img class="banner" src="${esc(midia(site.banner))}" alt="${esc(site.nome)}" width="1600" height="400">` : ''}
+  <div class="miolo">
     <p class="subtitulo">${esc(site.subtitulo)}</p>
     <p class="boas-vindas">${esc(site.boas_vindas)}</p>
     <a class="botao" href="#servicos">Ver serviços</a>

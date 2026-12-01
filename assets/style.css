@@ -46,6 +46,7 @@ p { margin: 0 0 1em; }
 /* abertura */
 .abertura { text-align: center; padding: 20px 0 36px; background: radial-gradient(ellipse at 50% 0, #fff, var(--creme) 70%); border-bottom: 1px solid #e7d3ac; }
 .banner { width: 100%; height: auto; mix-blend-mode: multiply; }
+@media (min-width: 761px) { .abertura { padding-top: 0; } }
 .so-celular { display: none; }
 .subtitulo { font: 500 clamp(1.2rem, 2.5vw, 1.6rem) var(--serif); color: var(--ouro); margin: 4px 0 8px; }
 .boas-vindas { max-width: 620px; margin-inline: auto; font-size: 1.25rem; }
