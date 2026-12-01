@@ -1,0 +1,12 @@
+{
+  "nome": "Conto do Ícaro",
+  "ativo": true,
+  "categoria": "metodos",
+  "preco": 86,
+  "foto": "",
+  "resumo": "",
+  "descricao": "",
+  "aviso": "",
+  "link_pagamento": "",
+  "ordem": 100
+}

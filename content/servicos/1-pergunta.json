@@ -1,0 +1,12 @@
+{
+  "nome": "1 pergunta",
+  "ativo": true,
+  "categoria": "perguntas",
+  "preco": 16,
+  "foto": "",
+  "resumo": "Uma pergunta respondida nas cartas.",
+  "descricao": "",
+  "aviso": "",
+  "link_pagamento": "",
+  "ordem": 220
+}

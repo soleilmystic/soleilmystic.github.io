@@ -1,0 +1,12 @@
+{
+  "nome": "30 minutos de consulta",
+  "ativo": true,
+  "categoria": "perguntas",
+  "preco": 90,
+  "foto": "",
+  "resumo": "Meia hora de consulta.",
+  "descricao": "",
+  "aviso": "",
+  "link_pagamento": "",
+  "ordem": 270
+}

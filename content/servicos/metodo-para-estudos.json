@@ -1,0 +1,12 @@
+{
+  "nome": "Método para estudos",
+  "ativo": true,
+  "categoria": "metodos",
+  "preco": 26,
+  "foto": "",
+  "resumo": "",
+  "descricao": "",
+  "aviso": "",
+  "link_pagamento": "",
+  "ordem": 150
+}

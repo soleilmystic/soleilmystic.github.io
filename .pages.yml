@@ -1,0 +1,153 @@
+# Configuração do Pages CMS (https://app.pagescms.org)
+media:
+  input: uploads
+  output: /uploads
+  categories: [image]
+  rename: safe
+
+content:
+  - name: servicos
+    label: Serviços
+    type: collection
+    path: content/servicos
+    format: json
+    filename: "{primary}.json"
+    create:
+      label: Novo serviço
+    view:
+      fields: [nome, preco, categoria, ativo, ordem]
+      primary: nome
+      sort: [ordem, nome, preco, categoria]
+      search: [nome]
+      default:
+        sort: ordem
+        order: asc
+    fields:
+      - { name: nome, label: Nome do serviço, type: string, required: true }
+      - name: ativo
+        label: Ativo (aparece no site)
+        type: boolean
+        default: true
+      - name: categoria
+        label: Grupo
+        type: select
+        required: true
+        default: metodos
+        options:
+          values:
+            - { value: metodos, label: Métodos }
+            - { value: almas, label: Métodos Vidas Passadas }
+            - { value: perguntas, label: Perguntas avulsas }
+            - { value: video, label: Consultas por vídeo chamada }
+            - { value: rituais, label: Rituais }
+      - name: preco
+        label: Preço (R$)
+        type: number
+        required: true
+        description: Só o número. Exemplo 45 ou 45.50. O mínimo para pagar pelo site é 1.
+      - name: foto
+        label: Foto
+        type: image
+        description: De preferência na horizontal, com menos de 500 KB. Sem foto, o site usa um desenho.
+      - name: resumo
+        label: Frase curta (aparece no catálogo)
+        type: string
+      - name: descricao
+        label: Descrição completa
+        type: text
+        description: Deixe uma linha em branco para separar parágrafos.
+      - name: aviso
+        label: Aviso destacado (opcional)
+        type: string
+      - name: link_pagamento
+        label: Link de pagamento (opcional)
+        type: string
+        description: Deixe vazio para o site gerar o pagamento sozinho. Preencha só se quiser usar um link seu, começando com https://
+        pattern:
+          regex: '^$|^https://.+'
+          message: O link precisa começar com https://
+      - name: ordem
+        label: Ordem
+        type: number
+        description: Números menores aparecem primeiro.
+
+  - name: site
+    label: Textos e contatos
+    type: file
+    path: content/site.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - { name: nome, label: Nome do site, type: string, required: true }
+      - { name: subtitulo, label: Subtítulo, type: string }
+      - { name: banner, label: Imagem do topo (computador), type: image }
+      - { name: boas_vindas, label: Texto de boas-vindas, type: text }
+      - { name: horario, label: Horário de atendimento, type: string }
+      - name: sobre
+        label: Sobre mim
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+          - { name: foto, label: Foto, type: image }
+      - name: contato
+        label: WhatsApp e redes sociais
+        type: object
+        fields:
+          - { name: whatsapp, label: WhatsApp (com DDD), type: string, required: true }
+          - { name: mensagem, label: Mensagem inicial do WhatsApp, type: string }
+          - { name: instagram, label: Link do Instagram, type: string }
+          - { name: tiktok, label: Link do TikTok, type: string }
+          - name: outras_redes
+            label: Outras redes
+            type: object
+            list: true
+            fields:
+              - { name: nome, label: Nome, type: string }
+              - { name: link, label: Link (https://), type: string }
+      - name: como_funciona
+        label: Como funciona
+        type: object
+        list: true
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: string }
+      - name: duvidas
+        label: Dúvidas frequentes
+        type: object
+        list: true
+        fields:
+          - { name: pergunta, label: Pergunta, type: string }
+          - { name: resposta, label: Resposta, type: text }
+      - name: pagamento_recebido
+        label: Página "Pagamento recebido"
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+          - { name: passo_formulario, label: Instrução do formulário, type: string }
+          - { name: passo_whatsapp, label: Instrução do WhatsApp, type: string }
+      - name: pagamento
+        label: Pagamento
+        type: object
+        fields:
+          - name: infinitetag
+            label: InfiniteTag (sem o $)
+            type: string
+            description: Atenção. O dinheiro das vendas vai para a conta desta InfiniteTag. Confira letra por letra.
+      - name: formulario
+        label: Formulário da consulta
+        type: object
+        fields:
+          - { name: link, label: Link do formulário Tally, type: string }
+          - name: perguntas_whatsapp
+            label: Perguntas enviadas pelo WhatsApp (usadas se não houver formulário)
+            type: string
+            list: true
+      - { name: privacidade, label: Política de privacidade, type: text }
+
+settings:
+  content:
+    merge: true

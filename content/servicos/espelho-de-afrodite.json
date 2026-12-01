@@ -1,0 +1,12 @@
+{
+  "nome": "Espelho de Afrodite",
+  "ativo": true,
+  "categoria": "metodos",
+  "preco": 56,
+  "foto": "",
+  "resumo": "Método em formato de PDF.",
+  "descricao": "",
+  "aviso": "",
+  "link_pagamento": "",
+  "ordem": 140
+}

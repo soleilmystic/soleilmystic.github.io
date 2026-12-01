@@ -1,0 +1,12 @@
+{
+  "nome": "Mesa Real Completa",
+  "ativo": true,
+  "categoria": "metodos",
+  "preco": 200,
+  "foto": "",
+  "resumo": "",
+  "descricao": "",
+  "aviso": "",
+  "link_pagamento": "",
+  "ordem": 180
+}

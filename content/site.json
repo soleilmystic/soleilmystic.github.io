@@ -1,0 +1,49 @@
+{
+  "nome": "Soleil Mystic",
+  "subtitulo": "Cartomancia, tarot e feitiços",
+  "banner": "/uploads/banner.jpg",
+  "boas_vindas": "Seja muito bem-vinda(o) ao Soleil Mystic! Eu sou a Lore e será um prazer te atender.",
+  "horario": "Agenda aberta das 10h às 23h",
+  "sobre": {
+    "titulo": "Sobre mim",
+    "texto": "Eu sou a Lore, cartomante do Soleil Mystic. Cuido de cada atendimento com atenção, e você recebe as fotos das cartas junto com a interpretação, em áudio ou em texto.",
+    "foto": ""
+  },
+  "como_funciona": [
+    { "titulo": "Escolha", "texto": "Encontre a leitura que conversa com o seu momento." },
+    { "titulo": "Pague com segurança", "texto": "Pix ou cartão, direto pelo site." },
+    { "titulo": "Conte sua história", "texto": "Preencha o formulário e me chame no WhatsApp para entrar na fila." }
+  ],
+  "duvidas": [
+    { "pergunta": "Como recebo meu atendimento?", "resposta": "Você recebe as fotos das cartas com áudio ou texto digitado, como preferir." },
+    { "pergunta": "Quando serei atendida(o)?", "resposta": "Depois de confirmar o pagamento e receber o formulário, eu ou minha assistente Violeta informamos pelo WhatsApp sua posição na fila e o dia do atendimento." },
+    { "pergunta": "Quais as formas de pagamento?", "resposta": "Pix ou cartão de crédito, em uma página de pagamento segura da InfinitePay." }
+  ],
+  "contato": {
+    "whatsapp": "11 92007-6582",
+    "mensagem": "Olá, Lore! Vim pelo site e gostaria de saber mais sobre os atendimentos.",
+    "instagram": "",
+    "tiktok": "",
+    "outras_redes": []
+  },
+  "pagamento": {
+    "infinitetag": ""
+  },
+  "formulario": {
+    "link": "",
+    "perguntas_whatsapp": [
+      "Nome completo (ou nome social)",
+      "Data de nascimento",
+      "Prefere áudio ou texto digitado?",
+      "Nomes e datas de nascimento dos envolvidos (se houver)",
+      "Suas perguntas ou o contexto (se quiser)"
+    ]
+  },
+  "pagamento_recebido": {
+    "titulo": "Pagamento recebido",
+    "texto": "Obrigada por confiar em mim! Assim que eu confirmar o pagamento, entro em contato pelo WhatsApp para informar sua posição na fila e o dia do seu atendimento.",
+    "passo_formulario": "Preencha o formulário com os dados da sua consulta.",
+    "passo_whatsapp": "Depois, me avise no WhatsApp para entrar na fila."
+  },
+  "privacidade": "Os dados informados no formulário (como nome, data de nascimento, telefone, perguntas e informações sobre pessoas envolvidas) são usados somente para realizar o seu atendimento e falar com você.\n\nEles não são vendidos nem compartilhados para publicidade. O pagamento é processado pela InfinitePay: os dados do seu cartão não passam por este site.\n\nVocê pode pedir a correção ou a exclusão dos seus dados a qualquer momento pelo WhatsApp."
+}

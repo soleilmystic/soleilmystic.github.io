@@ -1,0 +1,12 @@
+{
+  "nome": "10 perguntas",
+  "ativo": true,
+  "categoria": "perguntas",
+  "preco": 100,
+  "foto": "",
+  "resumo": "Dez perguntas respondidas nas cartas.",
+  "descricao": "",
+  "aviso": "",
+  "link_pagamento": "",
+  "ordem": 250
+}

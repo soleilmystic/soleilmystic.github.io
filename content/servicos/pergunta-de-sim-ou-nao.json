@@ -1,0 +1,12 @@
+{
+  "nome": "Pergunta de sim ou não",
+  "ativo": true,
+  "categoria": "perguntas",
+  "preco": 7,
+  "foto": "",
+  "resumo": "Uma resposta objetiva: sim ou não.",
+  "descricao": "",
+  "aviso": "",
+  "link_pagamento": "",
+  "ordem": 260
+}
