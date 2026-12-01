@@ -2,10 +2,13 @@
   "nome": "Qual caminho escolho?",
   "ativo": true,
   "categoria": "metodos",
+  "tambem_em": [],
   "preco": 45,
+  "preco_antigo": "",
   "foto": "",
   "resumo": "",
   "descricao": "",
+  "prazo": "",
   "aviso": "",
   "link_pagamento": "",
   "ordem": 170

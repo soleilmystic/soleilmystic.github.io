@@ -1,12 +1,15 @@
 {
   "nome": "Jornada do Tolo",
   "ativo": true,
-  "categoria": "metodos",
+  "categoria": "canalizados",
+  "tambem_em": [],
   "preco": 46,
-  "foto": "",
-  "resumo": "",
-  "descricao": "",
+  "preco_antigo": "",
+  "foto": "/uploads/capa-jornada-do-tolo.jpg",
+  "resumo": "O empurrãozinho para começar sua jornada.",
+  "descricao": "Baseado no arquétipo da carta do Tolo, esse método é um empurrãozinho necessário para que você comece sua jornada nos seus sonhos mais distantes, naquilo que você mais deseja ter mas tem medo de conquistar. Um método de motivação para que você tenha foco para iniciar sua jornada.",
+  "prazo": "",
   "aviso": "",
   "link_pagamento": "",
-  "ordem": 70
+  "ordem": 250
 }

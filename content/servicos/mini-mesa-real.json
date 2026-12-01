@@ -1,12 +1,15 @@
 {
   "nome": "Mini Mesa Real",
   "ativo": true,
-  "categoria": "metodos",
+  "categoria": "financeiro",
+  "tambem_em": [],
   "preco": 100,
-  "foto": "",
-  "resumo": "",
-  "descricao": "",
+  "preco_antigo": "",
+  "foto": "/uploads/capa-mesa-real.jpg",
+  "resumo": "Você escolhe 4 temas.",
+  "descricao": "Na Mini Mesa Real você escolhe 4 temas (por exemplo: saúde, família, vida amorosa, financeiro) para que possamos ver as influências, as energias atuais e como alcançar os melhores resultados.",
+  "prazo": "",
   "aviso": "",
   "link_pagamento": "",
-  "ordem": 190
+  "ordem": 330
 }

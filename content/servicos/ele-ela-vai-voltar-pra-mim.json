@@ -1,12 +1,15 @@
 {
-  "nome": "Ele/ela vai voltar pra mim?",
+  "nome": "Ele/ela volta pra mim?",
   "ativo": true,
-  "categoria": "metodos",
+  "categoria": "amor",
+  "tambem_em": [],
   "preco": 26,
-  "foto": "",
-  "resumo": "",
-  "descricao": "",
+  "preco_antigo": "",
+  "foto": "/uploads/capa-ele-ela-volta.jpg",
+  "resumo": "A relação volta ou se encerra de vez?",
+  "descricao": "Método baseado na energia de Afrodite Apotrophia, em que verificamos se há caminhos para que a relação volte ou para que se encerre de vez. Baseado no epíteto da deusa \"a expulsões\", por expulsar dos corações partidos o amor que não lhe cabia mais.",
+  "prazo": "",
   "aviso": "",
   "link_pagamento": "",
-  "ordem": 20
+  "ordem": 120
 }

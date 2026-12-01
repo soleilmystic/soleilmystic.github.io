@@ -1,12 +1,15 @@
 {
   "nome": "Mesa Real Completa",
   "ativo": true,
-  "categoria": "metodos",
+  "categoria": "financeiro",
+  "tambem_em": [],
   "preco": 200,
-  "foto": "",
-  "resumo": "",
-  "descricao": "",
+  "preco_antigo": "",
+  "foto": "/uploads/capa-mesa-real.jpg",
+  "resumo": "Os 12 temas da vida, de seis a doze meses.",
+  "descricao": "Na Mandala Real (ou Mesa Real Completa) abordamos os 12 temas usando as casas astrológicas como base. As previsões são baseadas nas energias do momento, te orientando para que alcance a sua melhor versão! É uma previsão com lógica de seis a doze meses.",
+  "prazo": "",
   "aviso": "",
   "link_pagamento": "",
-  "ordem": 180
+  "ordem": 320
 }

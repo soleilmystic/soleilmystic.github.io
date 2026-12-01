@@ -9,12 +9,18 @@ const dist = path.join(root, 'dist');
 const base = (process.env.BASE_PATH || '').replace(/\/+$/, '');
 const DOMINIO = 'soleilmystic.com.br';
 
+// A ordem desta lista é a ordem das abas. Mantenha igual à do .pages.yml.
 const CATEGORIAS = [
-  { id: 'metodos', nome: 'Métodos', arte: 'sol' },
-  { id: 'almas', nome: 'Métodos Vidas Passadas', arte: 'perola' },
-  { id: 'perguntas', nome: 'Perguntas avulsas', arte: 'cupido' },
-  { id: 'video', nome: 'Consultas por vídeo chamada', arte: 'cupido' },
-  { id: 'rituais', nome: 'Rituais', arte: 'sol' },
+  { id: 'fimdeano', nome: 'Edições de Final de Ano' },
+  { id: 'promocoes', nome: 'Promoções' },
+  { id: 'amor', nome: 'Amor e autoestima' },
+  { id: 'canalizados', nome: 'Canalizados' },
+  { id: 'financeiro', nome: 'Financeiro' },
+  { id: 'atracao', nome: 'Lei de Atração' },
+  { id: 'metodos', nome: 'Outros métodos' },
+  { id: 'perguntas', nome: 'Perguntas avulsas' },
+  { id: 'video', nome: 'Consultas por vídeo chamada' },
+  { id: 'rituais', nome: 'Rituais' },
 ];
 
 const lerJson = arquivo => {
@@ -69,6 +75,8 @@ const servicos = readdirSync(pastaServicos)
       nome: texto(s.nome) || slug,
       preco: Number.isFinite(preco) && preco > 0 ? preco : null,
       categoria: CATEGORIAS.some(c => c.id === s.categoria) ? s.categoria : 'metodos',
+      tambem_em: Array.isArray(s.tambem_em) ? s.tambem_em : [],
+      precoAntigo: Number(s.preco_antigo) > preco ? Number(s.preco_antigo) : null,
       ordem: Number.isFinite(Number(s.ordem)) && s.ordem !== '' && s.ordem != null ? Number(s.ordem) : 9999,
     };
   })
@@ -76,7 +84,7 @@ const servicos = readdirSync(pastaServicos)
   .sort((a, b) => a.ordem - b.ordem || a.nome.localeCompare(b.nome, 'pt-BR'));
 
 const categorias = CATEGORIAS
-  .map(c => ({ ...c, itens: servicos.filter(s => s.categoria === c.id) }))
+  .map(c => ({ ...c, itens: servicos.filter(s => s.categoria === c.id || s.tambem_em.includes(c.id)) }))
   .filter(c => c.itens.length);
 
 // ---------- componentes ----------
@@ -85,6 +93,7 @@ const redes = () => {
     ['WhatsApp', zapGeral],
     ['Instagram', linkSeguro(contato.instagram)],
     ['TikTok', linkSeguro(contato.tiktok)],
+    ['E-mail', texto(contato.email) ? `mailto:${texto(contato.email)}` : ''],
     ...(contato.outras_redes || []).map(r => [texto(r.nome), linkSeguro(r.link)]),
   ].filter(([n, l]) => n && l);
   return lista.map(([n, l]) => `<a href="${esc(l)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('');
@@ -93,9 +102,13 @@ const redes = () => {
 const arte = (s, classe) => {
   const foto = midia(s.foto);
   if (foto) return `<div class="${classe}"><img src="${esc(foto)}" alt="${esc(s.nome)}" loading="lazy"></div>`;
-  const cat = CATEGORIAS.find(c => c.id === s.categoria);
-  return `<div class="${classe} sem-foto"><img src="${url(`/assets/img/${cat.arte}.png`)}" alt="" loading="lazy"></div>`;
+  // Sem foto: capa de coração com o nome do serviço.
+  return `<div class="${classe} capa-coracao" aria-hidden="true"><div><img src="${url('/assets/img/coracao.jpg')}" alt="" loading="lazy"><span>${esc(s.nome)}</span></div></div>`;
 };
+
+const preco = (s, classe = '') => `<p class="preco ${classe}">${s.preco
+  ? `${s.precoAntigo ? `<s><span class="leitor">de </span>${moeda(s.precoAntigo)}</s> <span class="leitor">por </span>` : ''}${moeda(s.preco)}`
+  : 'Sob consulta'}</p>`;
 
 const botaoComprar = (s, classe = 'botao') => {
   const dados = `data-comprar data-slug="${s.slug}" data-nome="${esc(s.nome)}" data-grupo="${s.categoria}" data-centavos="${s.preco ? Math.round(s.preco * 100) : ''}"`;
@@ -182,7 +195,7 @@ const cartao = s => `<article class="cartao">
     <h3>${esc(s.nome)}</h3>
     ${texto(s.resumo) ? `<p class="resumo">${esc(s.resumo)}</p>` : ''}
   </a>
-  <p class="preco">${s.preco ? moeda(s.preco) : 'Sob consulta'}</p>
+  ${preco(s)}
   ${texto(s.aviso) ? `<a class="botao" href="${url(`/servico/${s.slug}/`)}">Ver detalhes</a>` : botaoComprar(s)}
 </article>`;
 
@@ -252,7 +265,8 @@ for (const s of servicos) {
     <div>
       <p class="trilha"><a href="${url(`/#${cat.id}`)}">‹ ${esc(cat.nome)}</a></p>
       <h1>${esc(s.nome)}</h1>
-      <p class="preco grande">${s.preco ? moeda(s.preco) : 'Sob consulta'}</p>
+      ${preco(s, 'grande')}
+      ${texto(s.prazo) ? `<p class="prazo">${esc(s.prazo)}</p>` : ''}
       ${paragrafos(s.descricao) || paragrafos(s.resumo) || '<p>Quer saber mais sobre esta leitura? Me chame no WhatsApp.</p>'}
       ${texto(s.aviso) ? `<p class="aviso">${esc(s.aviso)}</p>` : ''}
       <div class="acoes">

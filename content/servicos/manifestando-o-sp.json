@@ -2,10 +2,13 @@
   "nome": "Manifestando o SP",
   "ativo": true,
   "categoria": "metodos",
+  "tambem_em": [],
   "preco": 66,
+  "preco_antigo": "",
   "foto": "",
   "resumo": "",
   "descricao": "",
+  "prazo": "",
   "aviso": "",
   "link_pagamento": "",
   "ordem": 40

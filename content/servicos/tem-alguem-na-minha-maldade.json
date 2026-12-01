@@ -2,10 +2,13 @@
   "nome": "Tem alguém na minha maldade?",
   "ativo": true,
   "categoria": "metodos",
+  "tambem_em": [],
   "preco": 26,
+  "preco_antigo": "",
   "foto": "",
   "resumo": "",
   "descricao": "",
+  "prazo": "",
   "aviso": "",
   "link_pagamento": "",
   "ordem": 120

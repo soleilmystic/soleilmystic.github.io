@@ -1,12 +1,15 @@
 {
-  "nome": "Mesa da Prosperidade",
+  "nome": "Mesa de Prosperidade",
   "ativo": true,
-  "categoria": "metodos",
+  "categoria": "financeiro",
+  "tambem_em": [],
   "preco": 80,
-  "foto": "",
-  "resumo": "",
-  "descricao": "",
+  "preco_antigo": 100,
+  "foto": "/uploads/capa-mesa-da-prosperidade.jpg",
+  "resumo": "Roda da Fortuna: como melhorar o seu financeiro.",
+  "descricao": "Roda da Fortuna. Método voltado para entendermos como melhorar o seu financeiro. Serve para consulentes empregados, estudantes, desempregados ou em transição de carreira.\n\n1. Quais são suas melhores qualidades profissionais?\n2. O que hoje te impede de alcançar mais sucesso?\n3. Como as pessoas me enxergam?\n4. Quais habilidades preciso ter para me destacar?\n5. Aconselhamento geral\n6. O que o futuro a curto prazo reserva?",
+  "prazo": "",
   "aviso": "",
   "link_pagamento": "",
-  "ordem": 110
+  "ordem": 310
 }

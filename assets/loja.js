@@ -10,6 +10,9 @@
     const mostrar = id => {
       botoes.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.aba === id)));
       grupos.forEach(g => { g.hidden = g.dataset.grupoLista !== id; });
+      // No celular, deixa a aba escolhida visível na barra que rola para o lado.
+      const ativa = botoes.find(b => b.dataset.aba === id);
+      abas.scrollLeft += ativa.getBoundingClientRect().left - abas.getBoundingClientRect().left - 16;
     };
     if (botoes.length > 1) {
       abas.hidden = false;

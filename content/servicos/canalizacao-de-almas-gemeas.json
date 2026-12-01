@@ -1,12 +1,17 @@
 {
   "nome": "Canalização de Almas Gêmeas",
   "ativo": true,
-  "categoria": "almas",
+  "categoria": "canalizados",
+  "tambem_em": [
+    "promocoes"
+  ],
   "preco": 66,
-  "foto": "",
-  "resumo": "",
-  "descricao": "",
-  "aviso": "No formulário será preciso informar sua sexualidade e se já teve relacionamentos anteriores.",
+  "preco_antigo": "",
+  "foto": "/uploads/capa-almas-gemeas.jpg",
+  "resumo": "A energia da pessoa que está no seu destino.",
+  "descricao": "É um método de canalização espiritual em que vemos a energia da pessoa que está em seu destino: como é essa energia, o que você precisa fazer para encontrá-la, qual o carma e o destino que vocês possuem na vida de agora! Vemos também outras relações que você pode ter e comportamentos que precisam ser criados ou descartados para te aproximar da pessoa do seu destino.",
+  "prazo": "",
+  "aviso": "No formulário será preciso informar sua sexualidade e se já teve relacionamentos anteriores. O preço terá reajuste de R$ 66 para R$ 86.",
   "link_pagamento": "",
-  "ordem": 300
+  "ordem": 230
 }

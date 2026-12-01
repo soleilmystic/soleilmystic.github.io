@@ -1,12 +1,17 @@
 {
   "nome": "Espelho de Afrodite",
   "ativo": true,
-  "categoria": "metodos",
+  "categoria": "amor",
+  "tambem_em": [
+    "promocoes"
+  ],
   "preco": 56,
-  "foto": "",
-  "resumo": "Método em formato de PDF.",
-  "descricao": "",
-  "aviso": "",
+  "preco_antigo": "",
+  "foto": "/uploads/capa-espelho-de-afrodite.jpg",
+  "resumo": "Consultoria de moda mística.",
+  "descricao": "Método voltado para analisar quais são as suas características mais belas e qual estética mais te favorece, buscando elevar seu magnetismo, atração e autoestima através dos conselhos da Deusa nessa consultoria de moda mística!\n\nVocê recebe uma revista com a consultoria completa, personalizada especialmente para você, em PDF.",
+  "prazo": "",
+  "aviso": "Preço promocional por tempo limitado. Depois haverá reajuste para R$ 76.",
   "link_pagamento": "",
-  "ordem": 140
+  "ordem": 130
 }

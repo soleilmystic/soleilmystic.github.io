@@ -1,0 +1,17 @@
+{
+  "nome": "Método Dua Lipa",
+  "ativo": true,
+  "categoria": "atracao",
+  "tambem_em": [
+    "fimdeano"
+  ],
+  "preco": 66,
+  "preco_antigo": "",
+  "foto": "/uploads/capa-dua-lipa.jpg",
+  "resumo": "Entenda como manifestar uma realidade melhor.",
+  "descricao": "Entenda como manifestar uma realidade melhor, como alcançar seus sonhos e quais objetivos podem ser mais fáceis de alcançar em 2027 através da manifestação!",
+  "prazo": "",
+  "aviso": "",
+  "link_pagamento": "",
+  "ordem": 40
+}

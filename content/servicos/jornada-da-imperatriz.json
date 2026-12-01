@@ -1,12 +1,15 @@
 {
   "nome": "Jornada da Imperatriz",
   "ativo": true,
-  "categoria": "metodos",
+  "categoria": "financeiro",
+  "tambem_em": [],
   "preco": 56,
-  "foto": "",
-  "resumo": "",
-  "descricao": "",
+  "preco_antigo": "",
+  "foto": "/uploads/capa-jornada-da-imperatriz.jpg",
+  "resumo": "Do lixo ao luxo.",
+  "descricao": "Nesse método vemos como você sai literalmente do lixo ao luxo. Vamos investigar crenças limitantes que te impedem de alcançar financeiramente novos patamares.\n\n• Quais profissões têm mais afinidade com a sua alma?\n• Quais são suas características mais abundantes?\n• Você possui caminhos de riqueza e abundância?",
+  "prazo": "",
   "aviso": "",
   "link_pagamento": "",
-  "ordem": 210
+  "ordem": 300
 }

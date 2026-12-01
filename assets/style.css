@@ -66,8 +66,16 @@ p { margin: 0 0 1em; }
 .cartao-link { text-decoration: none; color: inherit; flex: 1; }
 .cartao h3 { font-size: 1.15rem; margin: 12px 4px 4px; }
 .resumo { font-size: 1rem; margin: 0 6px 4px; }
-.cartao-arte { aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; }
-.cartao-arte img, .produto-arte img, .sobre-arte img { width: 100%; height: 100%; object-fit: cover; }
+.cartao-arte { aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: #fcf8ef; }
+.cartao-arte img { width: 100%; height: 100%; object-fit: contain; }
+.sobre-arte img { width: 100%; height: 100%; object-fit: cover; }
+.capa-coracao { display: grid; place-items: center; background: #fcf8ef; }
+.capa-coracao > div { position: relative; width: 100%; container-type: inline-size; }
+.capa-coracao img { width: 100%; height: auto; }
+.capa-coracao span { position: absolute; left: 31%; right: 27%; top: 44%; bottom: 25%; display: flex; align-items: center; justify-content: center; text-align: center; color: #e6b265; font: 700 6.2cqw/1.15 var(--serif); text-shadow: 0 1px 2px #4a0a00; overflow-wrap: anywhere; }
+.prazo { font-weight: 600; color: var(--vinho); }
+.preco s { font-size: .75em; font-weight: 500; opacity: .65; margin-right: 6px; }
+.leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .sem-foto { background: var(--creme); border: 1px solid var(--creme-2); position: relative; }
 .sem-foto img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; }
 .preco { font: 700 1.3rem var(--serif); color: var(--vinho); margin: 6px 0 10px; }
@@ -95,7 +103,8 @@ details p { margin: 10px 0 0; }
 
 /* página do serviço */
 .produto { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 44px; align-items: start; max-width: 960px; }
-.produto-arte { aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; border: 1px solid #e7d3ac; }
+.produto-arte { border-radius: 16px; overflow: hidden; border: 1px solid #e7d3ac; background: #fcf8ef; }
+.produto-arte > img { width: 100%; height: auto; }
 .trilha { margin-bottom: 8px; }
 .trilha a { text-decoration: none; }
 .aviso { background: var(--creme-2); border-left: 4px solid var(--ouro); padding: 12px 16px; border-radius: 6px; }
@@ -107,7 +116,8 @@ details p { margin: 10px 0 0; }
 .recebido > img { margin: 0 auto 10px; }
 .situacao { background: var(--creme-2); border-radius: 10px; padding: 10px 14px; font-weight: 600; }
 
-.rodape { background: var(--vinho); color: #f8ead0; text-align: center; padding: 36px 0; }
+/* Papoulas com um véu vinho: mais fechado onde há texto, mais aberto nas flores. */
+.rodape { background: linear-gradient(rgb(70 10 18 / .9), rgb(70 10 18 / .78) 60%, rgb(70 10 18 / .35)), url("img/papoulas.jpg") center 62% / cover no-repeat, var(--vinho); color: #fff3dc; text-align: center; padding: 48px 0 130px; text-shadow: 0 1px 4px rgb(30 0 5 / .85); }
 .rodape a { color: #f8ead0; }
 .rodape p { margin-bottom: .6em; }
 .rodape-marca { font: 700 1.5rem var(--serif); }
@@ -133,5 +143,7 @@ details p { margin: 10px 0 0; }
   .sobre, .produto { grid-template-columns: 1fr; gap: 22px; }
   .sobre h2 { text-align: center; }
   .sobre-arte { width: min(100%, 260px); margin-inline: auto; }
-  .produto-arte { aspect-ratio: 4 / 3; }
+  .abas { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-inline: -16px; padding: 2px 16px 10px; }
+  .abas button { flex: 0 0 auto; }
+  .produto-arte { max-width: 440px; width: 100%; margin-inline: auto; }
 }

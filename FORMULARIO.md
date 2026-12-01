@@ -8,7 +8,7 @@ Digite `/hidden` e crie, com estes nomes exatos (minúsculos, sem acento):
 
 `servico`, `grupo`, `valor`, `pedido`, `comprovante`
 
-O site preenche esses campos sozinho. Valores de `grupo`: `metodos`, `almas`, `perguntas`, `video`, `rituais`.
+O site preenche esses campos sozinho. Valores de `grupo`: `fimdeano`, `promocoes`, `amor`, `canalizados`, `financeiro`, `atracao`, `metodos`, `perguntas`, `video`, `rituais`.
 
 Os campos ocultos vêm do endereço e podem ser alterados por quem preenche. Confirme o pagamento no app da InfinitePay.
 

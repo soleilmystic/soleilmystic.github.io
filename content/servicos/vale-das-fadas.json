@@ -1,12 +1,15 @@
 {
   "nome": "Vale das Fadas",
   "ativo": true,
-  "categoria": "metodos",
+  "categoria": "atracao",
+  "tambem_em": [],
   "preco": 44,
-  "foto": "",
-  "resumo": "",
-  "descricao": "",
+  "preco_antigo": "",
+  "foto": "/uploads/capa-vale-das-fadas.jpg",
+  "resumo": "Recuperar a magia, a fé e os sonhos.",
+  "descricao": "Método criado com o intuito de recuperar a magia perdida ao longo da vida adulta, recuperar a fé em nossos sonhos e na nossa criatividade.\n\nO principal intuito é iluminar a sua criança ou até mesmo sua adolescente interior para que ela não sinta medo de ser quem realmente é! Esse método te trará uma orientação de cura e felicidade, além de rituais diários de autocuidado.\n\nOlhamos de forma cuidadosa como você recupera sua fé, sonhos, brilho e esperança que traumas podem ter ofuscado.",
+  "prazo": "",
   "aviso": "",
   "link_pagamento": "",
-  "ordem": 80
+  "ordem": 400
 }

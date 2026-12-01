@@ -1,12 +1,15 @@
 {
   "nome": "Templo de Afrodite",
   "ativo": true,
-  "categoria": "metodos",
+  "categoria": "amor",
+  "tambem_em": [],
   "preco": 100,
-  "foto": "",
-  "resumo": "",
-  "descricao": "",
+  "preco_antigo": "",
+  "foto": "/uploads/capa-templo-de-afrodite.jpg",
+  "resumo": "Para casais e também para solteiros.",
+  "descricao": "O Templo de Afrodite é um método popularizado em que investigamos os caminhos que existem entre os casais. As cartas respondem sobre ambos os lados:\n\n1. Pensamentos e intenções\n2. Sentimentos e emoções\n3. Atração física e atração sexual\n4. Qual o futuro do casal?\n\nTemplo de Afrodite para solteiros\nAfrodite é a deusa grega do amor e da beleza. Se o amor é para todos e o método leva o nome da deusa, é claro que pessoas solteiras podem buscar o método! A diferença é que aqui vamos questionar:\n\n1. Quais bloqueios me impedem de conseguir um novo amor?\n2. Como será minha próxima relação?\n3. Em quais locais tenho mais chances de conhecer uma nova pessoa?\n4. Em quais características minhas devo dar mais foco para atrair uma nova paixão?",
+  "prazo": "Retorno em 24h",
   "aviso": "",
   "link_pagamento": "",
-  "ordem": 90
+  "ordem": 100
 }

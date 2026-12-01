@@ -1,12 +1,15 @@
 {
   "nome": "Curando o passado",
   "ativo": true,
-  "categoria": "metodos",
+  "categoria": "canalizados",
+  "tambem_em": [],
   "preco": 66,
-  "foto": "",
-  "resumo": "",
-  "descricao": "",
+  "preco_antigo": "",
+  "foto": "/uploads/capa-curando-o-passado.jpg",
+  "resumo": "Cicatrizar feridas de relações passadas.",
+  "descricao": "Nesse método olhamos as sequelas deixadas por relações passadas, seja um ex-marido, uma ex-amizade ou até mesmo feridas familiares. Olhamos com todo acolhimento como cicatrizar feridas deixadas por relações do passado que podem estar atrapalhando você de encontrar novas pessoas e novos amores!",
+  "prazo": "",
   "aviso": "",
   "link_pagamento": "",
-  "ordem": 50
+  "ordem": 240
 }

@@ -1,12 +1,15 @@
 {
-  "nome": "Vidas Passadas I",
+  "nome": "Vidas Passadas",
   "ativo": true,
-  "categoria": "almas",
+  "categoria": "canalizados",
+  "tambem_em": [],
   "preco": 80,
-  "foto": "",
-  "resumo": "",
-  "descricao": "",
-  "aviso": "Este método tem um formulário próprio. Depois do pagamento, peça o link pelo WhatsApp.",
+  "preco_antigo": "",
+  "foto": "/uploads/capa-vidas-passadas.jpg",
+  "resumo": "Quem eu fui? Por que retornei?",
+  "descricao": "Nesse método temos como principal objetivo entender as energias que te trouxeram de volta para esse plano. O que você precisa aprender agora? O que você trouxe de habilidades e de defeitos de outras vidas? Quais dores de outras vidas bloqueiam sua vida e seus caminhos?\n\nEm alguns casos, nessa mesa se apresenta quem você foi através de carreira e de áreas que você trouxe para sua vida de agora, mas tendo como principal foco o seu desenvolvimento pessoal. Aqui olhamos para o passado pensando em um futuro em que sua melhor versão olha para você sorrindo, alcançando o máximo da sua evolução!",
+  "prazo": "",
+  "aviso": "Somente 4 vagas diárias: verifique a disponibilidade pelo WhatsApp. Este método tem um formulário próprio.",
   "link_pagamento": "",
-  "ordem": 310
+  "ordem": 210
 }

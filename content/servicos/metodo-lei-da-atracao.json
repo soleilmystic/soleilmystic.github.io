@@ -1,12 +1,15 @@
 {
-  "nome": "Método Lei da Atração",
+  "nome": "Método Lei da Atração (LOA, LDS)",
   "ativo": true,
-  "categoria": "metodos",
+  "categoria": "atracao",
+  "tambem_em": [],
   "preco": 50,
-  "foto": "",
+  "preco_antigo": "",
+  "foto": "/uploads/capa-lei-da-atracao.jpg",
   "resumo": "Descubra o que está atrapalhando a sua manifestação.",
   "descricao": "Qual o intuito desse método?\nIdentificarmos pontos de atenção que estão te atrapalhando de manifestar o seu desejo. Verificamos pontos como: crenças limitantes, dificuldades, se o método atualmente utilizado faz sentido.\n\nO que esperar ao escolher esse atendimento?\nAlém de vermos o que está te atrapalhando, ajustamos as frases de manifestação para que você repita buscando ser mais efetiva. Se necessário, ajustamos o método, podendo usar 7x7x7, 3x6x9, diário de sonho ou qualquer outro método que faça sentido no seu dia a dia e que as cartas sinalizem que te trará mais conforto na sua manifestação.",
+  "prazo": "",
   "aviso": "",
   "link_pagamento": "",
-  "ordem": 160
+  "ordem": 410
 }

@@ -1,12 +1,15 @@
 {
   "nome": "Afrodite Urânia",
   "ativo": true,
-  "categoria": "metodos",
+  "categoria": "amor",
+  "tambem_em": [],
   "preco": 26,
-  "foto": "",
-  "resumo": "",
-  "descricao": "",
+  "preco_antigo": "",
+  "foto": "/uploads/capa-afrodite-urania.jpg",
+  "resumo": "Mentalidades a mudar para encontrar paz.",
+  "descricao": "Método voltado para olharmos quais mentalidades precisam ser mudadas para que você encontre sua versão mais calma, de forma divina, com a orientação da deusa, para que você encontre paz em seus caminhos.",
+  "prazo": "",
   "aviso": "",
   "link_pagamento": "",
-  "ordem": 10
+  "ordem": 110
 }

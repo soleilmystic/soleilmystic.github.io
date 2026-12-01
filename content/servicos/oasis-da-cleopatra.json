@@ -1,12 +1,15 @@
 {
   "nome": "Oásis da Cleópatra",
   "ativo": true,
-  "categoria": "metodos",
+  "categoria": "amor",
+  "tambem_em": [],
   "preco": 56,
+  "preco_antigo": "",
   "foto": "",
   "resumo": "",
   "descricao": "",
+  "prazo": "",
   "aviso": "",
   "link_pagamento": "",
-  "ordem": 60
+  "ordem": 140
 }

@@ -1,12 +1,15 @@
 {
   "nome": "Missão de Vida",
   "ativo": true,
-  "categoria": "almas",
+  "categoria": "canalizados",
+  "tambem_em": [],
   "preco": 56,
-  "foto": "",
-  "resumo": "",
-  "descricao": "",
+  "preco_antigo": "",
+  "foto": "/uploads/capa-missao-de-vida.jpg",
+  "resumo": "Qual minha missão de vida?",
+  "descricao": "Nesse método trazemos um olhar aprofundado sobre a razão de você voltar para essa vida, quais são as principais características que irão te ajudar a se tornar sua melhor versão na vida atual e o seu objetivo a ser alcançado na vida de agora.",
+  "prazo": "",
   "aviso": "",
   "link_pagamento": "",
-  "ordem": 290
+  "ordem": 220
 }

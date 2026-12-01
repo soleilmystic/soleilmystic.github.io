@@ -6,25 +6,44 @@
   "horario": "Agenda aberta das 10h às 23h",
   "sobre": {
     "titulo": "Sobre mim",
-    "texto": "Eu sou a Lore, cartomante do Soleil Mystic. Cuido de cada atendimento com atenção, e você recebe as fotos das cartas junto com a interpretação, em áudio ou em texto.",
-    "foto": ""
+    "texto": "Eu sou a Lore! Tarot, baralho cigano, feitiços e adoçamentos. Estou aqui para ser além de uma taróloga: uma amiga que vai te ajudar a encontrar a sua melhor versão.\n\nDesde os 14 anos faço terapia de vidas passadas e regressões, com mais de doze anos de estudos. Além de cartomante, trabalho há mais de 5 anos em consultorias de RH.",
+    "foto": "/uploads/perfil.jpg"
   },
   "como_funciona": [
-    { "titulo": "Escolha", "texto": "Encontre a leitura que conversa com o seu momento." },
-    { "titulo": "Pague com segurança", "texto": "Pix ou cartão, direto pelo site." },
-    { "titulo": "Conte sua história", "texto": "Preencha o formulário e me chame no WhatsApp para entrar na fila." }
+    {
+      "titulo": "Escolha",
+      "texto": "Encontre a leitura que conversa com o seu momento."
+    },
+    {
+      "titulo": "Pague com segurança",
+      "texto": "Pix ou cartão, direto pelo site."
+    },
+    {
+      "titulo": "Conte sua história",
+      "texto": "Preencha o formulário e me chame no WhatsApp para entrar na fila."
+    }
   ],
   "duvidas": [
-    { "pergunta": "Como recebo meu atendimento?", "resposta": "Você recebe as fotos das cartas com áudio ou texto digitado, como preferir." },
-    { "pergunta": "Quando serei atendida(o)?", "resposta": "Depois de confirmar o pagamento e receber o formulário, eu ou minha assistente Violeta informamos pelo WhatsApp sua posição na fila e o dia do atendimento." },
-    { "pergunta": "Quais as formas de pagamento?", "resposta": "Pix ou cartão de crédito, em uma página de pagamento segura da InfinitePay." }
+    {
+      "pergunta": "Como recebo meu atendimento?",
+      "resposta": "Você recebe as fotos das cartas com áudio ou texto digitado, como preferir."
+    },
+    {
+      "pergunta": "Quando serei atendida(o)?",
+      "resposta": "Depois de confirmar o pagamento e receber o formulário, eu ou minha assistente Violeta informamos pelo WhatsApp sua posição na fila e o dia do atendimento."
+    },
+    {
+      "pergunta": "Quais as formas de pagamento?",
+      "resposta": "Pix ou cartão de crédito, em uma página de pagamento segura da InfinitePay."
+    }
   ],
   "contato": {
     "whatsapp": "11 92007-6582",
     "mensagem": "Olá, Lore! Vim pelo site e gostaria de saber mais sobre os atendimentos.",
     "instagram": "",
-    "tiktok": "",
-    "outras_redes": []
+    "tiktok": "https://www.tiktok.com/@soleil.mystic",
+    "outras_redes": [],
+    "email": "loretarotsoleil@gmail.com"
   },
   "pagamento": {
     "infinitetag": ""

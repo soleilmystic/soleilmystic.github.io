@@ -2,10 +2,13 @@
   "nome": "Estou magiado?",
   "ativo": true,
   "categoria": "metodos",
+  "tambem_em": [],
   "preco": 56,
+  "preco_antigo": "",
   "foto": "",
   "resumo": "",
   "descricao": "",
+  "prazo": "",
   "aviso": "",
   "link_pagamento": "",
   "ordem": 130

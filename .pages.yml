@@ -35,16 +35,38 @@ content:
         default: metodos
         options:
           values:
-            - { value: metodos, label: Métodos }
-            - { value: almas, label: Métodos Vidas Passadas }
+            - { value: fimdeano, label: Edições de Final de Ano }
+            - { value: promocoes, label: Promoções }
+            - { value: amor, label: Amor e autoestima }
+            - { value: canalizados, label: Canalizados }
+            - { value: financeiro, label: Financeiro }
+            - { value: atracao, label: Lei de Atração }
+            - { value: metodos, label: Outros métodos }
             - { value: perguntas, label: Perguntas avulsas }
             - { value: video, label: Consultas por vídeo chamada }
             - { value: rituais, label: Rituais }
+      - name: tambem_em
+        label: Mostrar também nos grupos (opcional)
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: fimdeano, label: Edições de Final de Ano }
+            - { value: promocoes, label: Promoções }
+            - { value: amor, label: Amor e autoestima }
+            - { value: canalizados, label: Canalizados }
+            - { value: financeiro, label: Financeiro }
+            - { value: atracao, label: Lei de Atração }
+            - { value: metodos, label: Outros métodos }
       - name: preco
         label: Preço (R$)
         type: number
         required: true
         description: Só o número. Exemplo 45 ou 45.50. O mínimo para pagar pelo site é 1.
+      - name: preco_antigo
+        label: Preço antigo (opcional, aparece riscado)
+        type: number
+        description: Preencha só em promoções. Precisa ser maior que o preço atual.
       - name: foto
         label: Foto
         type: image
@@ -56,6 +78,9 @@ content:
         label: Descrição completa
         type: text
         description: Deixe uma linha em branco para separar parágrafos.
+      - name: prazo
+        label: Prazo de entrega (opcional)
+        type: string
       - name: aviso
         label: Aviso destacado (opcional)
         type: string
@@ -100,6 +125,7 @@ content:
           - { name: mensagem, label: Mensagem inicial do WhatsApp, type: string }
           - { name: instagram, label: Link do Instagram, type: string }
           - { name: tiktok, label: Link do TikTok, type: string }
+          - { name: email, label: E-mail de contato, type: string }
           - name: outras_redes
             label: Outras redes
             type: object

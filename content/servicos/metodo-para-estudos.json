@@ -2,10 +2,13 @@
   "nome": "Método para estudos",
   "ativo": true,
   "categoria": "metodos",
+  "tambem_em": [],
   "preco": 26,
+  "preco_antigo": "",
   "foto": "",
   "resumo": "",
   "descricao": "",
+  "prazo": "",
   "aviso": "",
   "link_pagamento": "",
   "ordem": 150
