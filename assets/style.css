@@ -6,12 +6,12 @@
   --ouro: #b8893b;
   --tinta: #3d2321;
   --serif: "Playfair Display", Georgia, serif;
-  --texto: "EB Garamond", Georgia, serif;
+  --texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-body { margin: 0; background: var(--creme); color: var(--tinta); font: 1.125rem/1.55 var(--texto); }
+body { margin: 0; background: var(--creme); color: var(--tinta); font: 1.0625rem/1.6 var(--texto); }
 img { max-width: 100%; display: block; }
 [hidden] { display: none !important; }
 a { color: var(--vermelho); }
@@ -27,7 +27,7 @@ p { margin: 0 0 1em; }
 .pular { position: absolute; left: -9999px; }
 .pular:focus { left: 8px; top: 8px; z-index: 20; background: #fff; padding: 8px; }
 
-.botao { display: inline-block; border: 1px solid var(--vermelho); background: var(--vermelho); color: #fff8ec; border-radius: 999px; padding: .6em 1.5em; font: 600 1.05rem/1.2 var(--texto); text-decoration: none; text-align: center; cursor: pointer; transition: background .2s; }
+.botao { display: inline-block; border: 1px solid var(--vermelho); background: var(--vermelho); color: #fff8ec; border-radius: 999px; padding: .6em 1.5em; font: 600 .95rem/1.2 var(--texto); text-decoration: none; text-align: center; cursor: pointer; transition: background .2s; }
 .botao:hover { background: var(--vinho); border-color: var(--vinho); }
 .botao:disabled { opacity: .65; cursor: wait; }
 .botao.contorno { background: transparent; color: var(--vermelho); }
@@ -49,7 +49,7 @@ p { margin: 0 0 1em; }
 @media (min-width: 761px) { .abertura { padding-top: 0; } }
 .so-celular { display: none; }
 .subtitulo { font: 500 clamp(1.2rem, 2.5vw, 1.6rem) var(--serif); color: var(--ouro); margin: 4px 0 8px; }
-.boas-vindas { max-width: 620px; margin-inline: auto; font-size: 1.25rem; }
+.boas-vindas { max-width: 620px; margin-inline: auto; font-size: 1.125rem; }
 
 .secao { padding: 52px 0; }
 .secao h2 { text-align: center; }
@@ -57,7 +57,7 @@ p { margin: 0 0 1em; }
 
 /* catálogo */
 .abas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
-.abas button { border: 1px solid var(--ouro); background: transparent; color: var(--tinta); border-radius: 999px; padding: .45em 1.2em; font: 1.05rem var(--texto); cursor: pointer; }
+.abas button { border: 1px solid var(--ouro); background: transparent; color: var(--tinta); border-radius: 999px; padding: .45em 1.2em; font: .95rem var(--texto); cursor: pointer; }
 .abas button small { opacity: .7; margin-left: 4px; }
 .abas button[aria-pressed="true"] { background: var(--vermelho); border-color: var(--vermelho); color: #fff8ec; }
 .grupo-titulo { text-align: center; margin-top: 24px; }
@@ -66,7 +66,7 @@ p { margin: 0 0 1em; }
 .cartao { display: flex; flex-direction: column; background: #fffdf8; border: 1px solid #e7d3ac; border-radius: 14px; padding: 10px 10px 16px; text-align: center; box-shadow: 0 3px 14px rgb(125 31 38 / .06); }
 .cartao-link { text-decoration: none; color: inherit; flex: 1; }
 .cartao h3 { font-size: 1.15rem; margin: 12px 4px 4px; }
-.resumo { font-size: 1rem; margin: 0 6px 4px; }
+.resumo { font-size: .9rem; margin: 0 6px 4px; }
 .cartao-arte { aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: #fcf8ef; }
 .cartao-arte img { width: 100%; height: 100%; object-fit: contain; }
 .sobre-arte img { width: 100%; height: 100%; object-fit: cover; }
@@ -79,10 +79,10 @@ p { margin: 0 0 1em; }
 .leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .sem-foto { background: var(--creme); border: 1px solid var(--creme-2); position: relative; }
 .sem-foto img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; }
-.preco { font: 700 1.3rem var(--serif); color: var(--vinho); margin: 6px 0 10px; }
+.preco { font: 700 1.3rem var(--serif); font-variant-numeric: lining-nums; color: var(--vinho); margin: 6px 0 10px; }
 .preco.grande { font-size: 2rem; }
 .cartao .botao { align-self: center; }
-.erro { color: var(--vinho); font-size: 1rem; margin: 8px 0 0; font-weight: 600; }
+.erro { color: var(--vinho); font-size: .92rem; margin: 8px 0 0; font-weight: 600; }
 
 /* como funciona */
 .destaque { background: var(--creme-2); }
@@ -111,7 +111,7 @@ details p { margin: 10px 0 0; }
 .aviso { background: var(--creme-2); border-left: 4px solid var(--ouro); padding: 12px 16px; border-radius: 6px; }
 .acoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 22px 0; }
 .acoes .erro { flex-basis: 100%; order: 3; }
-.nota { font-size: .95rem; opacity: .85; }
+.nota { font-size: .875rem; opacity: .85; }
 
 .recebido { text-align: center; }
 .recebido > img { margin: 0 auto 10px; }
@@ -137,7 +137,7 @@ details p { margin: 10px 0 0; }
 .dias span { display: block; text-align: center; padding: .6em .4em; border: 1px solid var(--ouro); border-radius: 10px; cursor: pointer; }
 .dias input:checked + span { background: var(--vermelho); border-color: var(--vermelho); color: #fff8ec; }
 .dias input:focus-visible + span { outline: 3px solid var(--ouro); outline-offset: 2px; }
-.agenda .marcar { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 1rem; }
+.agenda .marcar { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: .93rem; }
 .marcar input { margin-top: .35em; }
 .agenda > .botao { display: block; width: 100%; margin-top: 12px; }
 
@@ -147,7 +147,7 @@ details p { margin: 10px 0 0; }
 .redes { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; }
 
 @media (max-width: 760px) {
-  body { font-size: 1.0625rem; }
+  body { font-size: 1rem; }
   .topo .miolo { flex-wrap: wrap; gap: 0 12px; padding-block: 8px; min-height: 0; }
   .topo nav { order: 3; width: 100%; justify-content: center; padding-top: 4px; }
   .marca { font-size: 1.15rem; }
@@ -162,7 +162,7 @@ details p { margin: 10px 0 0; }
   .cartao h3 { font-size: 1rem; overflow-wrap: anywhere; }
   .resumo { display: none; }
   .preco { font-size: 1.15rem; }
-  .cartao .botao { font-size: .95rem; padding: .55em 1em; }
+  .cartao .botao { font-size: .875rem; padding: .55em 1em; }
   .sobre, .produto { grid-template-columns: 1fr; gap: 22px; }
   .sobre h2 { text-align: center; }
   .sobre-arte { width: min(100%, 260px); margin-inline: auto; }

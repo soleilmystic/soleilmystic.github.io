@@ -173,7 +173,7 @@ ${texto(site.banner) ? `<meta property="og:image" content="https://${DOMINIO}${e
 <link rel="icon" href="${url('/assets/img/favicon.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@500;700&display=swap">
 <link rel="stylesheet" href="${url('/assets/style.css')}">
 </head>
 <body>
