@@ -176,3 +176,9 @@ details p { margin: 10px 0 0; }
 .rodape .creditos img { width: 16px; height: 16px; vertical-align: -3px; margin-right: 2px; }
 .rodape .creditos a { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .rodape .creditos img { display: inline-block; margin: 0; vertical-align: middle; opacity: .85; }
+.rodape .creditos { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; column-gap: .35em; line-height: 1; }
+.rodape .creditos a { line-height: 1; }
+.rodape .creditos img { vertical-align: baseline; }
+.rodape .creditos a { gap: 0; }
+.rodape .creditos img { margin-right: -2px; }
+.rodape .creditos img { margin-right: 1px; }
