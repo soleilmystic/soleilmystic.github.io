@@ -152,6 +152,23 @@ const botaoComprar = (s, classe = 'botao') => {
     : '';
 };
 
+// Dados do negócio para o Google (só na página inicial). Só entra o que já é público no site.
+const dadosEstruturados = () => {
+  const dados = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: site.nome,
+    description: texto(site.subtitulo),
+    url: `https://${DOMINIO}/`,
+    areaServed: 'BR',
+    ...(texto(site.banner) ? { image: `https://${DOMINIO}${midia(site.banner).slice(base.length)}` } : {}),
+    ...(zapGeral ? { telephone: '+55' + texto(contato.whatsapp).replace(/[^0-9]/g, '') } : {}),
+    sameAs: [linkSeguro(contato.instagram), linkSeguro(contato.tiktok), ...(contato.outras_redes || []).map(r => linkSeguro(r.link))].filter(Boolean),
+  };
+  if (!dados.sameAs.length) delete dados.sameAs;
+  return `<script type="application/ld+json">${json(dados)}</script>`;
+};
+
 const pagina = ({ caminho, titulo, descricao, corpo, script = '', indexar = true }) => {
   const tituloCompleto = titulo ? `${titulo} | ${site.nome}` : `${site.nome} | ${site.subtitulo}`;
   const desc = esc(descricao || site.boas_vindas);
@@ -170,6 +187,7 @@ ${indexar ? `<link rel="canonical" href="${canonica}">` : '<meta name="robots" c
 <meta property="og:url" content="${canonica}">
 ${texto(site.banner) ? `<meta property="og:image" content="https://${DOMINIO}${esc(midia(site.banner).slice(base.length))}">` : ''}
 <meta name="theme-color" content="#fcf7ee">
+${caminho === '/' ? dadosEstruturados() : ''}
 <link rel="icon" href="${url('/assets/img/favicon.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
