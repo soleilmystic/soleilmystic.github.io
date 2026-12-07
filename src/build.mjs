@@ -136,7 +136,7 @@ const preco = (s, classe = '') => `<p class="preco ${classe}">${s.preco
   : 'Sob consulta'}</p>`;
 
 const botaoComprar = (s, classe = 'botao') => {
-  const dados = `data-comprar data-slug="${s.slug}" data-nome="${esc(s.nome)}" data-grupo="${s.categoria}" data-centavos="${s.preco ? Math.round(s.preco * 100) : ''}"`;
+  const dados = `data-comprar data-slug="${s.slug}" data-nome="${esc(s.nome)}" data-grupo="${s.categoria}" data-centavos="${s.preco ? Math.round(s.preco * 100) : ''}"${s.vagas_limitadas ? ' data-limitado="1"' : ''}`;
   if (simular) return `<button class="${classe}" type="button" ${dados}>Comprar (teste)</button>`;
   const manual = linkSeguro(s.link_pagamento);
   if (manual) return `<a class="${classe}" href="${esc(manual)}" ${dados}>Comprar</a>`;
@@ -198,6 +198,7 @@ ${corpo}
     <p>${esc(site.subtitulo)}${texto(site.horario) ? ` · ${esc(site.horario)}` : ''}</p>
     <p class="redes">${redes()}</p>
     <p><a href="${url('/privacidade/')}">Privacidade</a></p>
+    <p class="creditos">© <span data-ano>${new Date().getFullYear()}</span> ${esc(site.nome)} · Site por <a href="https://solarecriacoes.com.br/" target="_blank" rel="noopener"><img src="${url('/assets/img/solare-isotipo.png')}" alt="" width="16" height="16"> Solare Criações Digitais</a></p>
   </div>
 </footer>
 <script id="config" type="application/json">${json({ base, infinitetag, agenda, simular })}</script>

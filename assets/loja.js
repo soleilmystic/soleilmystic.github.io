@@ -2,6 +2,9 @@
 (() => {
   const config = JSON.parse(document.getElementById('config').textContent);
 
+  // ----- ano do rodapé: muda sozinho na virada do ano -----
+  document.querySelectorAll('[data-ano]').forEach(e => { e.textContent = new Date().getFullYear(); });
+
   // ----- idade no "Sobre mim": muda sozinha no dia do aniversário -----
   document.querySelectorAll('[data-nascimento]').forEach(campo => {
     const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
@@ -45,10 +48,10 @@
       faixa.className = 'lembrete';
       faixa.setAttribute('role', 'status');
       const texto = document.createElement('span');
-      texto.textContent = 'Você ainda não escolheu o dia do seu atendimento.';
+      texto.textContent = 'Você ainda não concluiu o seu agendamento.';
       const link = document.createElement('a');
       link.href = `${config.base}/pagamento-recebido/${pendente.busca}`;
-      link.textContent = 'Escolher agora';
+      link.textContent = 'Concluir agora';
       const fechar = document.createElement('button');
       fechar.type = 'button';
       fechar.textContent = '×';
@@ -86,6 +89,22 @@
     botao.parentElement.querySelector('.erro').append(link);
   });
 
+  // Produto com vagas limitadas: pergunta à planilha se ainda há vaga antes de abrir o pagamento.
+  const vagasRestantes = async slug => {
+    try {
+      const endereco = new URL(config.agenda);
+      endereco.searchParams.set('servico', slug);
+      const dados = await (await fetch(endereco, { signal: AbortSignal.timeout(10000) })).json();
+      return dados.ok && Number.isInteger(dados.restantes) ? dados.restantes : null;
+    } catch { return null; } // sem resposta: não impede a compra
+  };
+  const marcarEsgotado = botao => {
+    botao.textContent = 'Esgotado';
+    botao.disabled = true;
+    botao.dataset.esgotado = '1';
+    avisar(botao, 'Esta edição esgotou. Chame no WhatsApp para saber se abrirão novas vagas.');
+  };
+
   document.addEventListener('click', async evento => {
     const botao = evento.target.closest('[data-comprar]');
     if (!botao) return;
@@ -118,6 +137,7 @@
     const rotulo = botao.textContent;
     botao.disabled = true;
     botao.textContent = 'Abrindo pagamento…';
+    if (botao.dataset.limitado && config.agenda && await vagasRestantes(slug) === 0) { marcarEsgotado(botao); return; }
     try {
       const resposta = await fetch('https://api.checkout.infinitepay.io/links', {
         method: 'POST',
@@ -147,6 +167,6 @@
   // Ao voltar pelo botão "voltar" do navegador, libera o botão de novo.
   addEventListener('pageshow', e => {
     if (!e.persisted) return;
-    document.querySelectorAll('button[data-comprar]:disabled').forEach(b => { b.disabled = false; b.textContent = 'Comprar'; });
+    document.querySelectorAll('button[data-comprar]:disabled:not([data-esgotado])').forEach(b => { b.disabled = false; b.textContent = 'Comprar'; });
   });
 })();

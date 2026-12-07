@@ -143,6 +143,9 @@ details p { margin: 10px 0 0; }
 
 .rodape a { color: #f8ead0; }
 .rodape p { margin-bottom: .6em; }
+.rodape .creditos { margin: 1.6em 0 0; font-size: .72rem; opacity: .6; letter-spacing: .02em; }
+.rodape .creditos a { text-decoration: none; }
+.rodape .creditos a:hover { text-decoration: underline; }
 .rodape-marca { font: 700 1.5rem var(--serif); }
 .redes { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; }
 
@@ -170,3 +173,6 @@ details p { margin: 10px 0 0; }
   .abas button { flex: 0 0 auto; }
   .produto-arte { max-width: 440px; width: 100%; margin-inline: auto; }
 }
+.rodape .creditos img { width: 16px; height: 16px; vertical-align: -3px; margin-right: 2px; }
+.rodape .creditos a { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.rodape .creditos img { display: inline-block; margin: 0; vertical-align: middle; opacity: .85; }

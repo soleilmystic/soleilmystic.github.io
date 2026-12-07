@@ -56,7 +56,7 @@
       }
     } catch { /* sem armazenamento */ }
   }
-  const proximoPasso = config.agenda ? '. Escolha seu dia abaixo.' : '';
+  const proximoPasso = config.agenda ? '. Preencha seus dados abaixo.' : '';
   if (config.simular && q.has('simulado')) {
     mostrar('situacao', `Compra simulada, nada foi cobrado${proximoPasso}`);
     return;

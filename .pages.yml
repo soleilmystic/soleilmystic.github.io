@@ -91,6 +91,11 @@ content:
         pattern:
           regex: '^$|^https://.+'
           message: O link precisa começar com https://
+      - name: vagas_limitadas
+        label: Produto com vagas limitadas
+        type: boolean
+        default: false
+        description: Ligue quando o produto tiver um número máximo de vagas. O número fica na planilha (aba Limites por serviço). O site mostra "Restam X vagas" e troca o botão por "Esgotado" quando acabar.
       - name: ordem
         label: Ordem
         type: number

@@ -15,9 +15,15 @@
   // ----- página do serviço -----
   const proximo = document.querySelector('[data-proximo-dia]');
   if (proximo) {
-    consultar(proximo.dataset.proximoDia).then(({ dias }) => {
-      if (!dias.length) return;
-      proximo.textContent = `Próximo dia com vaga: ${dias[0].rotulo}`;
+    consultar(proximo.dataset.proximoDia).then(({ dias, semDia, restantes }) => {
+      const partes = [];
+      if (!semDia && dias.length) partes.push(`Próximo dia com vaga: ${dias[0].rotulo}`);
+      if (Number.isInteger(restantes)) partes.push(restantes > 0 ? `Restam ${restantes} ${restantes === 1 ? 'vaga' : 'vagas'}` : 'Esgotado');
+      if (restantes === 0) {
+        document.querySelectorAll('button[data-comprar]').forEach(b => { b.disabled = true; b.textContent = 'Esgotado'; b.dataset.esgotado = '1'; });
+      }
+      if (!partes.length) return;
+      proximo.textContent = partes.join(' · ');
       proximo.hidden = false;
     }).catch(erro => console.error('Agenda:', erro));
   }
@@ -30,6 +36,9 @@
   const caixaDias = document.getElementById('dias');
   const enviar = form.querySelector('[type=submit]');
   const seletor = form.elements.servico;
+  const intro = document.getElementById('agenda-intro');
+  const textoIntro = intro?.textContent;
+  let semDia = false; // produto em que a pessoa não escolhe o dia
 
   let salvo = null;
   try { salvo = JSON.parse(localStorage.getItem('soleil-pedido')); } catch { /* sem armazenamento */ }
@@ -73,9 +82,14 @@
     if (!seletor.value) { avisar('Escolha o serviço para ver os dias com vaga.', false); return; }
     avisar('Buscando dias com vaga…', false);
     try {
-      const { dias, teste } = await consultar(seletor.value);
+      const { dias, teste, semDia: semDiaDoProduto } = await consultar(seletor.value);
       if (vez !== pedidoDeDias) return; // a pessoa trocou de serviço nesse meio tempo
       document.getElementById('agenda-teste').hidden = !teste;
+      semDia = Boolean(semDiaDoProduto);
+      caixaDias.closest('fieldset').hidden = semDia;
+      if (intro) intro.textContent = semDia ? 'Agora preencha seus dados para a Lorena começar o seu atendimento.' : textoIntro;
+      if (semDia) { enviar.textContent = 'Enviar meus dados'; enviar.disabled = false; avisar(''); return; }
+      enviar.textContent = 'Reservar meu dia';
       for (const dia of dias) {
         const rotulo = document.createElement('label');
         const opcao = document.createElement('input');
@@ -101,19 +115,21 @@
     } catch { /* sem armazenamento */ }
     document.getElementById('agenda-intro').hidden = true;
     const situacao = document.getElementById('situacao');
-    situacao.textContent = situacao.textContent.replace('. Escolha seu dia abaixo.', '');
+    situacao.textContent = situacao.textContent.replace('. Preencha seus dados abaixo.', '');
     const caixa = document.getElementById('agenda-confirmada');
-    caixa.querySelector('strong').textContent = `Dia do seu atendimento: ${r.rotulo}`;
+    caixa.querySelector('strong').textContent = r.semDia ? 'Dados recebidos!' : `Dia do seu atendimento: ${r.rotulo}`;
     // Vídeo chamada precisa de horário; alguns serviços têm prazo próprio.
     const { grupo = '', prazo = '' } = seletor.selectedOptions[0]?.dataset || {};
-    const video = grupo === 'video';
-    const detalhe = video ? 'O horário da vídeo chamada é combinado pelo WhatsApp.' : prazo || r.mensagem;
+    const video = grupo === 'video' && !r.semDia;
+    const detalhe = r.semDia ? r.mensagem : video ? 'O horário da vídeo chamada é combinado pelo WhatsApp.' : prazo || r.mensagem;
     caixa.querySelector('p').textContent = `${r.servico}. ${detalhe}`;
     caixa.hidden = false;
     const zap = document.getElementById('whatsapp');
     if (zap) {
       const url = new URL(zap.href);
-      const mensagem = `Olá, Lore! Agendei pelo site.\nServiço: ${r.servico}\nDia: ${r.rotulo}${nsu ? `\nPedido: ${nsu}` : ''}`;
+      const mensagem = r.semDia
+        ? `Olá, Lore! Enviei meus dados pelo site.\nServiço: ${r.servico}${nsu ? `\nPedido: ${nsu}` : ''}`
+        : `Olá, Lore! Agendei pelo site.\nServiço: ${r.servico}\nDia: ${r.rotulo}${nsu ? `\nPedido: ${nsu}` : ''}`;
       zap.href = `${url.origin}${url.pathname}?text=${encodeURIComponent(video ? `${mensagem}\nQuero combinar o horário.` : mensagem)}`;
       if (video) {
         zap.textContent = 'Combinar horário no WhatsApp';
@@ -156,8 +172,8 @@
       console.error('Agenda:', erro);
       avisar('Não consegui confirmar a reserva. Tente de novo: o mesmo pagamento não é agendado duas vezes. Ou chame no WhatsApp.');
     }
-    enviar.textContent = 'Reservar meu dia';
-    enviar.disabled = !caixaDias.childElementCount;
+    enviar.textContent = semDia ? 'Enviar meus dados' : 'Reservar meu dia';
+    enviar.disabled = !semDia && !caixaDias.childElementCount;
   });
 
   seletor.addEventListener('change', () => { ajustarCampos(); carregarDias(); });
