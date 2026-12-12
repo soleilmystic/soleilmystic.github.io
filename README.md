@@ -1,3 +1,3 @@
 # Soleil Mystic
 
-Site da Soleil Mystic: https://soleilmystic.github.io
+Site da Soleil Mystic: https://soleilmystic.com.br
