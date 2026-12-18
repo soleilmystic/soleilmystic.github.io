@@ -17,7 +17,10 @@
   if (proximo) {
     consultar(proximo.dataset.proximoDia).then(({ dias, semDia, restantes }) => {
       const partes = [];
-      if (!semDia && dias.length) partes.push(`Próximo dia com vaga: ${dias[0].rotulo}`);
+      if (!semDia && dias.length) {
+        const vagas = dias[0].vagas; // planilhas antigas não informam: mostra só o dia
+        partes.push(`Próximo dia com vaga: ${dias[0].rotulo}${Number.isInteger(vagas) ? `. Restam ${vagas} ${vagas === 1 ? 'vaga' : 'vagas'}` : ''}`);
+      }
       if (Number.isInteger(restantes)) partes.push(restantes > 0 ? `Restam ${restantes} ${restantes === 1 ? 'vaga' : 'vagas'}` : 'Esgotado');
       if (restantes === 0) {
         document.querySelectorAll('button[data-comprar]').forEach(b => { b.disabled = true; b.textContent = 'Esgotado'; b.dataset.esgotado = '1'; });
