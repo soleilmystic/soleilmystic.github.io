@@ -203,6 +203,7 @@ ${caminho === '/' ? dadosEstruturados() : ''}
       <a href="${url('/#servicos')}">Serviços</a>
       <a href="${url('/#sobre')}">Sobre</a>
       <a href="${url('/#duvidas')}">Dúvidas</a>
+      ${agenda ? `<a id="link-carrinho" href="${url('/carrinho/')}" hidden>Carrinho</a>` : ''}
     </nav>
     ${zapGeral ? `<a class="botao contorno" href="${esc(zapGeral)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
   </div>
@@ -221,7 +222,8 @@ ${corpo}
 </footer>
 <script id="config" type="application/json">${json({ base, infinitetag, agenda, simular })}</script>
 <script src="${url('/assets/loja.js')}" defer></script>
-${agenda ? `<script src="${url('/assets/agenda.js')}" defer></script>` : ''}
+${agenda ? `<script src="${url('/assets/carrinho.js')}" defer></script>
+<script src="${url('/assets/agenda.js')}" defer></script>` : ''}
 ${script}
 </body>
 </html>
@@ -342,7 +344,7 @@ const formularioAgenda = () => `<form id="agendar" class="agenda">
       <option value="">Escolha…</option>
       ${servicos.map(s => `<option value="${s.slug}" data-grupo="${s.categoria}" data-prazo="${esc(texto(s.prazo))}">${esc(s.nome)}</option>`).join('')}
     </select></label>
-  <fieldset><legend>Escolha o dia</legend><div id="dias" class="dias"></div></fieldset>
+  <fieldset><legend>Dias disponíveis (escolha um)</legend><div id="dias" class="dias"></div></fieldset>
   <h2>Seus dados</h2>
   <label>Nome completo (ou nome social)<input name="nome" autocomplete="name" maxlength="200" required></label>
   <label>Data de nascimento<input name="nascimento" type="date" min="1900-01-01" required></label>
@@ -390,6 +392,33 @@ grava('pagamento-recebido/index.html', pagina({
 </section>`,
   script: `<script id="retorno" type="application/json">${json({ whatsapp: digitos, perguntas: formulario || agenda ? [] : perguntas })}</script>
 <script src="${url('/assets/retorno.js')}" defer></script>`,
+}));
+
+if (agenda) grava('carrinho/index.html', pagina({
+  caminho: '/carrinho/',
+  titulo: 'Carrinho',
+  indexar: false,
+  corpo: `<section class="secao">
+  <div class="miolo estreito agenda">
+    <h1>Seu carrinho</h1>
+    <p id="carrinho-vazio">Seu carrinho está vazio. <a href="${url('/#servicos')}">Ver serviços</a></p>
+    <div id="carrinho" hidden>
+      <ul id="carrinho-itens" class="carrinho-itens"></ul>
+      <p id="carrinho-total" class="preco"></p>
+      <details>
+        <summary>Tem cupom?</summary>
+        <form id="carrinho-cupom">
+          <label>Cupom<input name="cupom" maxlength="40" autocapitalize="characters" autocomplete="off"></label>
+          <label>Seu telefone com DDD (o mesmo do formulário)<input name="telefone" type="tel" maxlength="30" autocomplete="tel"></label>
+          <button class="botao contorno" type="submit">Aplicar cupom</button>
+        </form>
+      </details>
+      <p id="carrinho-aviso" role="status" hidden></p>
+      <button id="carrinho-pagar" class="botao" type="button">Pagar</button>
+      <p class="nota">Depois de pagar, você preenche seus dados uma vez e escolhe o dia de cada serviço. <a href="${url('/#servicos')}">Adicionar mais</a></p>
+    </div>
+  </div>
+</section>`,
 }));
 
 // Lido pela planilha para conferir se o valor pago bate com o preço.

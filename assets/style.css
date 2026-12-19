@@ -182,3 +182,10 @@ details p { margin: 10px 0 0; }
 .rodape .creditos a { gap: 0; }
 .rodape .creditos img { margin-right: -2px; }
 .rodape .creditos img { margin-right: 1px; }
+
+/* carrinho */
+.carrinho-itens { list-style: none; padding: 0; margin: 16px 0; }
+.carrinho-itens li { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e8d6b0; }
+.carrinho-itens span { flex: 1; }
+.carrinho-itens .remover { border: 0; background: none; padding: 4px; color: inherit; text-decoration: underline; cursor: pointer; font: 400 .9rem var(--texto); }
+.linha-confirmada { display: block; margin-top: 8px; }

@@ -59,7 +59,8 @@
   // ----- página do serviço -----
   const proximo = document.querySelector('[data-proximo-dia]');
   if (proximo) {
-    consultar(proximo.dataset.proximoDia).then(({ dias, semDia, restantes, temCupom, oferta }) => {
+    consultar(proximo.dataset.proximoDia).then(({ dias, semDia, restantes, temCupom, oferta, carrinho }) => {
+      if (carrinho && restantes !== 0) window.soleilCarrinho?.oferecer();
       if (temCupom) oferecerCupom(proximo.dataset.proximoDia, oferta);
       const partes = [];
       if (!semDia && dias.length) {
@@ -80,6 +81,7 @@
   const form = document.getElementById('agendar');
   if (!form) return;
   const q = new URLSearchParams(location.search);
+  if ((q.get('order_nsu') || '').startsWith('carrinho__')) return; // pedido de carrinho: quem cuida é o carrinho.js
   const aviso = document.getElementById('agenda-aviso');
   const caixaDias = document.getElementById('dias');
   const enviar = form.querySelector('[type=submit]');
