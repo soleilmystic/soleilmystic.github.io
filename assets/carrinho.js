@@ -85,7 +85,7 @@
         const preco = criar('strong', { textContent: reais(valor) });
         // Com cupom: o preço de antes aparece riscado ao lado do novo.
         if (valor < item.centavos) preco.prepend(criar('s', { textContent: reais(item.centavos) }), ' ');
-        return criar('li', {}, criar('span', { textContent: item.nome }), preco, remover);
+        return criar('li', {}, criar('span', { textContent: item.nome }), remover, preco);
       }));
       const cheio = itens.reduce((soma, item) => soma + item.centavos, 0);
       const final = itens.reduce((soma, item, i) => soma + (pedido ? pedido.itens[i].centavos : item.centavos), 0);

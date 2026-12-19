@@ -191,3 +191,4 @@ details p { margin: 10px 0 0; }
 .linha-confirmada { display: block; margin-top: 8px; }
 .carrinho-itens s { opacity: .6; font-weight: 400; }
 .resumo-cupom { display: block; font: 400 1rem var(--texto); margin-bottom: 4px; }
+#carrinho-total { text-align: right; }
