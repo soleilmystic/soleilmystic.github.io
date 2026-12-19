@@ -121,7 +121,7 @@
       campo.required = Boolean(sim && obrigatorio);
     };
     mostrar('perguntas', grupo === 'perguntas' || grupo === 'video', grupo === 'perguntas');
-    mostrar('sexualidade', seletor.value === 'canalizacao-de-almas-gemeas', true);
+    mostrar('sexualidade', ['canalizacao-de-almas-gemeas', 'templo-de-afrodite'].includes(seletor.value), true);
     mostrar('formato', grupo !== 'video', false);
   };
 

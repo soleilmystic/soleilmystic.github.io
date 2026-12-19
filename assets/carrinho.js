@@ -58,6 +58,11 @@
     });
   };
 
+  // Voltou de um pagamento: o cupom não fica guardado para a próxima compra.
+  if (new URLSearchParams(location.search).get('transaction_nsu')) {
+    try { localStorage.removeItem('soleil-cupom'); } catch { /* sem armazenamento */ }
+  }
+
   // ----- página do carrinho -----
   const pagina = () => {
     const caixa = document.getElementById('carrinho');
@@ -233,13 +238,21 @@
           if (item.dias.length) bloco.append(criar('p', { textContent: 'Dias disponíveis (escolha um):' }));
           bloco.append(item.dias.length ? dias : criar('p', { className: 'erro', textContent: 'Sem dias com vaga no momento. Chame no WhatsApp.' }));
         }
-        if (item.grupo === 'perguntas' || item.grupo === 'video' || item.brinde) {
-          bloco.append(criar('label', {}, item.brinde ? `Suas ${item.brinde} perguntas de brinde` : 'Suas perguntas',
-            criar('textarea', { name: `perguntas-${i}`, rows: 3, maxLength: 3000, required: item.grupo === 'perguntas', value: antes[`perguntas-${i}`] || '' })));
+        if (item.grupo === 'perguntas' || item.grupo === 'video') {
+          bloco.append(criar('label', {}, 'Suas perguntas',
+            criar('textarea', { name: `perguntas-${i}`, rows: 3, maxLength: item.brinde ? 1900 : 3000, required: item.grupo === 'perguntas', value: antes[`perguntas-${i}`] || '' })));
         }
         return bloco;
       }));
-      mostrar('sexualidade', itens.some(i => i.slug === 'canalizacao-de-almas-gemeas'), true);
+      // O brinde tem um quadro só dele, separado dos serviços.
+      const comBrinde = itens.find(i => i.brinde);
+      if (comBrinde) {
+        porServico.append(criar('fieldset', { className: 'brinde' },
+          criar('legend', { textContent: `✨ Suas ${comBrinde.brinde} perguntas de brinde` }),
+          criar('label', {}, 'Perguntas detalhadas, sobre qualquer tema',
+            criar('textarea', { name: 'brinde', rows: 4, maxLength: 1000, value: antes.brinde || '' }))));
+      }
+      mostrar('sexualidade', itens.some(i => ['canalizacao-de-almas-gemeas', 'templo-de-afrodite'].includes(i.slug)), true);
       mostrar('formato', itens.some(i => i.grupo !== 'video'));
       enviar.textContent = itens.every(i => i.semDia) ? 'Enviar meus dados' : 'Reservar meus dias';
       enviar.disabled = itens.some(i => !i.semDia && !i.dias.length);
@@ -287,7 +300,11 @@
         const r = await enviarParaPlanilha({
           ...campos,
           consentimento: campos.consentimento === 'on',
-          itens: itens.map((item, i) => ({ dia: campos[`dia-${i}`] || '', perguntas: campos[`perguntas-${i}`] || '' })),
+          // Na planilha o brinde vai na coluna Perguntas, com o título, junto do serviço que o carrega.
+          itens: itens.map((item, i) => ({
+            dia: campos[`dia-${i}`] || '',
+            perguntas: [campos[`perguntas-${i}`], item.brinde && campos.brinde && `PERGUNTAS DE BRINDE:\n${campos.brinde}`].filter(Boolean).join('\n\n'),
+          })),
           pedido: nsu,
           transacao: q.get('transaction_nsu') || '',
           fatura: q.get('slug') || '',

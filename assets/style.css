@@ -204,3 +204,10 @@ details p { margin: 10px 0 0; }
 #carrinho-cupom .botao { margin: 0; flex: none; white-space: nowrap; padding-left: 16px; padding-right: 16px; }
 #carrinho-aviso:not([hidden]) { opacity: 1; margin: 16px 0 0; padding: 14px 16px; background: #f6e9c8; border-left: 5px solid #ab2f31; border-radius: 8px; font-size: 1.2rem; font-weight: 600; }
 .carrinho-linha { border: 0; border-top: 1px solid #e8d6b0; margin: 16px 0; }
+fieldset.brinde { border: 2px solid #ab2f31; border-radius: 10px; background: #f6e9c8; padding: 14px 16px; }
+fieldset.brinde legend { font-size: 1.2rem; font-weight: 700; color: #ab2f31; }
+.carrinho-itens li > span { font: 700 2rem/1.2 var(--serif); color: var(--vinho); }
+@media (max-width: 600px) {
+  .carrinho-itens li { flex-wrap: wrap; justify-content: flex-end; }
+  .carrinho-itens li > span { flex-basis: 100%; font-size: 1.6rem; }
+}
