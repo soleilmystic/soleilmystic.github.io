@@ -197,3 +197,10 @@ details p { margin: 10px 0 0; }
 #carrinho-total { font-size: 2rem; }
 #carrinho-total .resumo-cupom { font-size: 1.15rem; }
 #carrinho-aviso.nota { font-size: 1.15rem; font-weight: 600; }
+#carrinho details { border: 0; margin-bottom: 0; }
+#carrinho-cupom { display: flex; flex-wrap: nowrap; gap: 12px; align-items: flex-end; }
+#carrinho-cupom label { flex: 1 1 0; min-width: 0; max-width: 320px; margin: 0; }
+#carrinho-cupom input { margin-bottom: 0; width: 100%; box-sizing: border-box; }
+#carrinho-cupom .botao { margin: 0; flex: none; white-space: nowrap; padding-left: 16px; padding-right: 16px; }
+#carrinho-aviso:not([hidden]) { opacity: 1; margin: 16px 0 0; padding: 14px 16px; background: #f6e9c8; border-left: 5px solid #ab2f31; border-radius: 8px; font-size: 1.2rem; font-weight: 600; }
+.carrinho-linha { border: 0; border-top: 1px solid #e8d6b0; margin: 16px 0; }

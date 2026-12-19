@@ -413,6 +413,7 @@ if (agenda) grava('carrinho/index.html', pagina({
         </form>
       </details>
       <p id="carrinho-aviso" role="status" hidden></p>
+      <hr class="carrinho-linha">
       <button id="carrinho-pagar" class="botao" type="button">Pagar</button>
       <p class="nota">Depois de pagar, você preenche seus dados uma vez e escolhe o dia de cada serviço. <a href="${url('/#servicos')}">Adicionar mais</a></p>
     </div>
