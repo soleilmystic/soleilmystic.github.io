@@ -211,3 +211,4 @@ fieldset.brinde legend { font-size: 1.2rem; font-weight: 700; color: #ab2f31; }
   .carrinho-itens li { flex-wrap: wrap; justify-content: flex-end; }
   .carrinho-itens li > span { flex-basis: 100%; font-size: 1.6rem; }
 }
+.rodape .cnpj { font-size: .75rem; opacity: .75; }

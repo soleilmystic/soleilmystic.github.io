@@ -217,6 +217,7 @@ ${corpo}
     <p>${esc(site.subtitulo)}${texto(site.horario) ? ` · ${esc(site.horario)}` : ''}</p>
     <p class="redes">${redes()}</p>
     <p><a href="${url('/privacidade/')}">Privacidade</a></p>
+    <p class="cnpj">CNPJ 67.072.436/0001-67</p>
     <p class="creditos">© <span data-ano>${new Date().getFullYear()}</span> ${esc(site.nome)} · Site por <a href="https://solarecriacoes.com.br/" target="_blank" rel="noopener"><img src="${url('/assets/img/solare-isotipo.png')}" alt="" width="16" height="16"> Solare Criações Digitais</a></p>
   </div>
 </footer>
