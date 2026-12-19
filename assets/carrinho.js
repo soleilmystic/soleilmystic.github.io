@@ -272,6 +272,23 @@
     carregar();
   };
 
+  // "Comprar" leva o serviço para o carrinho. Com cupom já aplicado na página do serviço, segue direto.
+  // Fase de captura: roda antes do pagamento direto do loja.js.
+  document.addEventListener('click', evento => {
+    const botao = evento.target.closest('button[data-comprar]');
+    if (!botao || botao.dataset.nsu) return;
+    const { slug, nome, centavos } = botao.dataset;
+    const itens = ler();
+    // Já está no carrinho: só abre. Para levar dois iguais existe o "Adicionar ao carrinho".
+    if (!itens.some(i => i.slug === slug)) {
+      if (itens.length >= MAXIMO) { location.href = `${base}/carrinho/`; return; }
+      salvar(itens.concat({ slug, nome, centavos: Number(centavos) }));
+    }
+    if (!ler().length) return; // sem armazenamento no navegador: deixa o pagamento direto
+    evento.stopImmediatePropagation();
+    location.href = `${base}/carrinho/`;
+  }, true);
+
   window.soleilCarrinho = { oferecer };
   contar();
   pagina();
