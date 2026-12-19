@@ -192,3 +192,8 @@ details p { margin: 10px 0 0; }
 .carrinho-itens s { opacity: .6; font-weight: 400; }
 .resumo-cupom { display: block; font: 400 1rem var(--texto); margin-bottom: 4px; }
 #carrinho-total { text-align: right; }
+.carrinho-itens li { font-size: 1.3rem; }
+.carrinho-itens .remover { font-size: .95rem; }
+#carrinho-total { font-size: 2rem; }
+#carrinho-total .resumo-cupom { font-size: 1.15rem; }
+#carrinho-aviso.nota { font-size: 1.15rem; font-weight: 600; }

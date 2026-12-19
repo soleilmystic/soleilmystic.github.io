@@ -47,7 +47,8 @@
         const reais = c => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
         botao.dataset.centavos = r.centavos;
         botao.dataset.nsu = r.pedido;
-        avisar(`Cupom aplicado: de ${reais(cheio)} por ${reais(r.centavos)} (você economiza ${reais(cheio - r.centavos)})${r.brinde ? ` e ganha ${r.brinde} perguntas` : ''}. Agora é só clicar em Comprar.`);
+        const brinde = r.brinde ? ` + ${r.brinde === 2 ? 'duas' : r.brinde} perguntas detalhadas de brinde sobre qualquer tema` : '';
+        avisar(`Cupom aplicado: você ganhou ${r.desconto}% de desconto${brinde}! De ${reais(cheio)} por ${reais(r.centavos)}. Agora é só clicar em Comprar.`);
       } catch (erro) {
         console.error('Cupom:', erro);
         avisar('Não consegui conferir o cupom agora. Tente de novo.', true);

@@ -116,7 +116,12 @@
       avisar('Conferindo o cupom…', false);
       try {
         const r = await criarPedido();
-        avisar(`Cupom aplicado${r.brinde ? `: você ganha ${r.brinde} perguntas de brinde` : ''}.`, false);
+        // A porcentagem sai dos itens que de fato tiveram desconto.
+        const com = ler().map((item, i) => [item.centavos, r.itens[i].centavos]).filter(([antes, depois]) => depois < antes);
+        const soma = i => com.reduce((total, par) => total + par[i], 0);
+        const pct = Math.round((1 - soma(1) / soma(0)) * 100);
+        const brinde = r.brinde ? ` + ${r.brinde === 2 ? 'duas' : r.brinde} perguntas detalhadas de brinde sobre qualquer tema` : '';
+        avisar(`Cupom aplicado: você ganhou ${pct}% de desconto${brinde}!`, false);
       } catch (erro) { falha(erro); }
     });
 
