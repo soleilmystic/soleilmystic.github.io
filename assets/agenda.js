@@ -22,13 +22,12 @@
     caixa.innerHTML = `<summary>Tem cupom?</summary><form>
       <p class="nota"></p>
       <label>Cupom<input name="cupom" required maxlength="40" autocapitalize="characters" autocomplete="off"></label>
-      <label>Seu telefone com DDD<input name="telefone" type="tel" required maxlength="30" autocomplete="tel"></label>
       <button class="botao contorno" type="submit">Aplicar cupom</button>
       <p role="status" hidden></p></form>`;
     botao.closest('.acoes').after(caixa);
     const form = caixa.querySelector('form');
     if (oferta) {
-      form.querySelector('.nota').textContent = `Cupom limitado: ${oferta.desconto}% de desconto${oferta.brinde ? ` e ${oferta.brinde} perguntas de brinde` : ''}. Vale uma vez por telefone, até ${oferta.ate}.`;
+      form.querySelector('.nota').textContent = `Cupom limitado: ${oferta.desconto}% de desconto${oferta.brinde ? ` e ${oferta.brinde} perguntas de brinde` : ''}. Válido até ${oferta.ate}.`;
     }
     const aviso = form.querySelector('[role=status]');
     const enviar = form.querySelector('[type=submit]');
