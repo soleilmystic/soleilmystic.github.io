@@ -113,7 +113,7 @@
     const pedido = {
       slug, nome, grupo,
       centavos: Number(centavos) || null,
-      nsu: `${slug}__${Date.now().toString(36)}${sorteio}`,
+      nsu: botao.dataset.nsu || `${slug}__${Date.now().toString(36)}${sorteio}`, // com cupom, a planilha cria o pedido
       quando: Date.now(),
     };
     lembrar(pedido);

@@ -3,23 +3,68 @@
   const { base, agenda } = JSON.parse(document.getElementById('config').textContent);
   if (!agenda) return;
 
-  const consultar = async servico => {
+  const consultar = async (servico, pedido) => {
     const endereco = new URL(agenda);
     if (servico) endereco.searchParams.set('servico', servico);
+    if (pedido) endereco.searchParams.set('pedido', pedido);
     const resposta = await fetch(endereco, { signal: AbortSignal.timeout(30000) });
     const dados = await resposta.json();
     if (!dados.ok) throw new Error(dados.erro);
     return dados;
   };
 
+  // ----- cupom: só aparece se a planilha tiver um cupom valendo para o serviço -----
+  const oferecerCupom = (slug, oferta) => {
+    const botao = document.querySelector('button[data-comprar]');
+    if (!botao) return;
+    const caixa = document.createElement('details');
+    caixa.className = 'agenda';
+    caixa.innerHTML = `<summary>Tem cupom?</summary><form>
+      <p class="nota"></p>
+      <label>Cupom<input name="cupom" required maxlength="40" autocapitalize="characters" autocomplete="off"></label>
+      <label>Seu telefone com DDD (o mesmo do formulário)<input name="telefone" type="tel" required maxlength="30" autocomplete="tel"></label>
+      <button class="botao contorno" type="submit">Aplicar cupom</button>
+      <p role="status" hidden></p></form>`;
+    botao.closest('.acoes').after(caixa);
+    const form = caixa.querySelector('form');
+    if (oferta) {
+      form.querySelector('.nota').textContent = `Cupom para quem preencheu o formulário: ${oferta.desconto}% de desconto${oferta.brinde ? ` e ${oferta.brinde} perguntas de brinde` : ''}. Vale uma vez por telefone, até ${oferta.ate}.`;
+    }
+    const aviso = form.querySelector('[role=status]');
+    const enviar = form.querySelector('[type=submit]');
+    const avisar = (mensagem, erro) => { aviso.textContent = mensagem; aviso.className = erro ? 'erro' : 'nota'; aviso.hidden = false; };
+    form.addEventListener('submit', async evento => {
+      evento.preventDefault();
+      enviar.disabled = true;
+      try {
+        const resposta = await fetch(agenda, {
+          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ acao: 'cupom', servico: slug, ...Object.fromEntries(new FormData(form)) }),
+          signal: AbortSignal.timeout(30000),
+        });
+        const r = await resposta.json();
+        if (!r.ok) { avisar(r.erro, true); enviar.disabled = false; return; }
+        botao.dataset.centavos = r.centavos;
+        botao.dataset.nsu = r.pedido;
+        const preco = (r.centavos / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        avisar(`Cupom aplicado: você paga ${preco}${r.brinde ? ` e ganha ${r.brinde} perguntas` : ''}. Agora é só clicar em Comprar.`);
+      } catch (erro) {
+        console.error('Cupom:', erro);
+        avisar('Não consegui conferir o cupom agora. Tente de novo.', true);
+        enviar.disabled = false;
+      }
+    });
+  };
+
   // ----- página do serviço -----
   const proximo = document.querySelector('[data-proximo-dia]');
   if (proximo) {
-    consultar(proximo.dataset.proximoDia).then(({ dias, semDia, restantes }) => {
+    consultar(proximo.dataset.proximoDia).then(({ dias, semDia, restantes, temCupom, oferta }) => {
+      if (temCupom) oferecerCupom(proximo.dataset.proximoDia, oferta);
       const partes = [];
       if (!semDia && dias.length) {
         const vagas = dias[0].vagas; // planilhas antigas não informam: mostra só o dia
-        partes.push(`Próximo dia com vaga: ${dias[0].rotulo}${Number.isInteger(vagas) ? `. Restam ${vagas} ${vagas === 1 ? 'vaga' : 'vagas'}` : ''}`);
+        partes.push(`Próximo dia com vaga: ${dias[0].rotulo}${Number.isInteger(vagas) ? ` (${vagas} ${vagas === 1 ? 'vaga' : 'vagas'} nesse dia)` : ''}`);
       }
       if (Number.isInteger(restantes)) partes.push(restantes > 0 ? `Restam ${restantes} ${restantes === 1 ? 'vaga' : 'vagas'}` : 'Esgotado');
       if (restantes === 0) {
@@ -85,8 +130,14 @@
     if (!seletor.value) { avisar('Escolha o serviço para ver os dias com vaga.', false); return; }
     avisar('Buscando dias com vaga…', false);
     try {
-      const { dias, teste, semDia: semDiaDoProduto } = await consultar(seletor.value);
+      const { dias, teste, semDia: semDiaDoProduto, brinde } = await consultar(seletor.value, nsu);
       if (vez !== pedidoDeDias) return; // a pessoa trocou de serviço nesse meio tempo
+      if (brinde) { // cupom com perguntas de brinde: abre o campo para escrever
+        const campo = form.elements.perguntas;
+        campo.closest('label').hidden = false;
+        campo.disabled = false;
+        campo.placeholder = `Seu cupom dá ${brinde} perguntas de brinde. Escreva aqui.`;
+      }
       document.getElementById('agenda-teste').hidden = !teste;
       semDia = Boolean(semDiaDoProduto);
       caixaDias.closest('fieldset').hidden = semDia;
