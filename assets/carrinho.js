@@ -69,6 +69,12 @@
     const aviso = document.getElementById('carrinho-aviso');
     let pedido = null; // pedido já criado na planilha (com os preços conferidos)
 
+    // O código aplicado fica guardado no aparelho, para sobreviver a um F5.
+    const guardarCupom = codigo => {
+      try { codigo ? localStorage.setItem('soleil-cupom', codigo) : localStorage.removeItem('soleil-cupom'); } catch { /* sem armazenamento */ }
+    };
+
+
     const avisar = (mensagem, erro = true) => {
       aviso.textContent = mensagem;
       aviso.className = erro ? 'erro' : 'nota';
@@ -109,7 +115,7 @@
       avisar(erro.paraPessoa ? erro.message : 'Não consegui falar com a agenda agora. Tente de novo ou chame no WhatsApp.');
     };
 
-    form.addEventListener('input', () => { pedido = null; desenhar(); });
+    form.addEventListener('input', () => { pedido = null; guardarCupom(''); desenhar(); });
     form.addEventListener('submit', async evento => {
       evento.preventDefault();
       if (!form.elements.cupom.value.trim()) { avisar('Digite o cupom.'); return; }
@@ -121,8 +127,12 @@
         const soma = i => com.reduce((total, par) => total + par[i], 0);
         const pct = Math.round((1 - soma(1) / soma(0)) * 100);
         const brinde = r.brinde ? ` + ${r.brinde === 2 ? 'duas' : r.brinde} perguntas detalhadas de brinde sobre qualquer tema` : '';
+        guardarCupom(form.elements.cupom.value.trim());
         avisar(`Cupom aplicado: você ganhou ${pct}% de desconto${brinde}!`, false);
-      } catch (erro) { falha(erro); }
+      } catch (erro) {
+        if (erro.paraPessoa) guardarCupom(''); // cupom recusado: não insiste na próxima vez
+        falha(erro);
+      }
     });
 
     pagar.addEventListener('click', async () => {
@@ -166,6 +176,15 @@
     });
     addEventListener('pageshow', e => { if (e.persisted) { pagar.disabled = false; pagar.textContent = 'Pagar'; } });
     desenhar();
+
+    // Voltou à página (F5): reaplica o código guardado, conferindo de novo na planilha.
+    let guardado = '';
+    try { guardado = localStorage.getItem('soleil-cupom') || ''; } catch { /* sem armazenamento */ }
+    if (guardado && ler().length) {
+      form.elements.cupom.value = guardado;
+      form.closest('details').open = true;
+      form.requestSubmit();
+    }
   };
 
   // ----- depois do pagamento: um formulário, um dia para cada serviço -----
