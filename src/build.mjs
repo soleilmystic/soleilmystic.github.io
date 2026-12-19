@@ -409,7 +409,7 @@ if (agenda) grava('carrinho/index.html', pagina({
         <summary>Tem cupom?</summary>
         <form id="carrinho-cupom">
           <label>Cupom<input name="cupom" maxlength="40" autocapitalize="characters" autocomplete="off"></label>
-          <label>Seu telefone com DDD (o mesmo do formulário)<input name="telefone" type="tel" maxlength="30" autocomplete="tel"></label>
+          <label>Seu telefone com DDD<input name="telefone" type="tel" maxlength="30" autocomplete="tel"></label>
           <button class="botao contorno" type="submit">Aplicar cupom</button>
         </form>
       </details>
