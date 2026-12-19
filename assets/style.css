@@ -189,3 +189,5 @@ details p { margin: 10px 0 0; }
 .carrinho-itens span { flex: 1; }
 .carrinho-itens .remover { border: 0; background: none; padding: 4px; color: inherit; text-decoration: underline; cursor: pointer; font: 400 .9rem var(--texto); }
 .linha-confirmada { display: block; margin-top: 8px; }
+.carrinho-itens s { opacity: .6; font-weight: 400; }
+.resumo-cupom { display: block; font: 400 1rem var(--texto); margin-bottom: 4px; }

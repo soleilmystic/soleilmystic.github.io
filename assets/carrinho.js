@@ -82,9 +82,19 @@
         const remover = criar('button', { type: 'button', className: 'remover', textContent: 'Remover' });
         remover.addEventListener('click', () => { const atual = ler(); atual.splice(i, 1); pedido = null; salvar(atual); avisar(''); desenhar(); });
         const valor = pedido ? pedido.itens[i].centavos : item.centavos;
-        return criar('li', {}, criar('span', { textContent: item.nome }), criar('strong', { textContent: reais(valor) }), remover);
+        const preco = criar('strong', { textContent: reais(valor) });
+        // Com cupom: o preço de antes aparece riscado ao lado do novo.
+        if (valor < item.centavos) preco.prepend(criar('s', { textContent: reais(item.centavos) }), ' ');
+        return criar('li', {}, criar('span', { textContent: item.nome }), preco, remover);
       }));
-      total.textContent = `Total: ${reais(itens.reduce((soma, item, i) => soma + (pedido ? pedido.itens[i].centavos : item.centavos), 0))}`;
+      const cheio = itens.reduce((soma, item) => soma + item.centavos, 0);
+      const final = itens.reduce((soma, item, i) => soma + (pedido ? pedido.itens[i].centavos : item.centavos), 0);
+      total.replaceChildren(`Total: ${reais(final)}`);
+      if (final < cheio) {
+        total.prepend(
+          criar('span', { className: 'resumo-cupom', textContent: `Sem cupom: ${reais(cheio)}` }),
+          criar('span', { className: 'resumo-cupom', textContent: `Desconto do cupom: − ${reais(cheio - final)}` }));
+      }
     };
     const criarPedido = async () => {
       const campos = Object.fromEntries(new FormData(form));

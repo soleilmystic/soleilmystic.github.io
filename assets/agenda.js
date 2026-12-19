@@ -44,10 +44,11 @@
         });
         const r = await resposta.json();
         if (!r.ok) { avisar(r.erro, true); enviar.disabled = false; return; }
+        const cheio = Number(botao.dataset.centavos);
+        const reais = c => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
         botao.dataset.centavos = r.centavos;
         botao.dataset.nsu = r.pedido;
-        const preco = (r.centavos / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-        avisar(`Cupom aplicado: você paga ${preco}${r.brinde ? ` e ganha ${r.brinde} perguntas` : ''}. Agora é só clicar em Comprar.`);
+        avisar(`Cupom aplicado: de ${reais(cheio)} por ${reais(r.centavos)} (você economiza ${reais(cheio - r.centavos)})${r.brinde ? ` e ganha ${r.brinde} perguntas` : ''}. Agora é só clicar em Comprar.`);
       } catch (erro) {
         console.error('Cupom:', erro);
         avisar('Não consegui conferir o cupom agora. Tente de novo.', true);
